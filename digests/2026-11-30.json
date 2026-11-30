@@ -1,0 +1,136 @@
+{
+ "results": {
+  "https://www.opm.gov/chcoc/latest-memos/fy-2028-2029-biennial-review-of-executive-allocations.pdf": {
+   "findings": {
+    "plain_summary": "OPM has opened the FY 2028–2029 biennial review of Senior Executive Service (SES), senior-level (SL) and scientific/professional (ST) allocations. It tells agencies to meet their needs within current allocations and sets a two-step submission process, with all agencies reporting by December 31, 2026 and decisions due by October 1, 2027.",
+    "items": [
+     {
+      "headline": "OPM and OMB will approve additional executive allocations only if an agency shows existing capacity, including unused allocations, cannot meet a critical mission need.",
+      "what_changes": "OPM sets meeting needs within existing allocations as the default for FY 2028 and 2029. Before asking for more, agencies must redirect current allocations to top priorities and identify reductions where warranted.",
+      "summary_status": "vague",
+      "speaker": "OPM",
+      "quote": "OPM and OMB will approve additional allocations only when an agency fully demonstrates that existing capacity, including unused allocations, cannot meet a critical mission need.",
+      "page": 1,
+      "section": "Introduction"
+     },
+     {
+      "headline": "OPM says unused allocations and past allocation levels will weigh heavily, and prior levels alone do not justify future needs.",
+      "what_changes": "Agencies must explain how they use their existing SES, SL and ST allocations, including whether unused ones can meet priority needs. OPM and OMB will weigh existing levels and unused capacity heavily in each review.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Prior allocation levels alone do not establish future requirements.",
+      "page": 1,
+      "section": "Executive Resources Planning"
+     },
+     {
+      "headline": "OPM requires every agency to file an Agency Projections Form in OPM Collect by December 31, 2026, including an update on 2025-review reductions that never lowered allocations.",
+      "what_changes": "Step 1 applies to all agencies. They must report current authorized allocations and utilization, say whether they will ask for more, and identify planned reductions, conversions or SES redesignations.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "All agencies must complete the Agency Projections Form directly in OPM Collect (collect.opm.gov) by Thursday, December 31, 2026.",
+      "page": 2,
+      "section": "Step 1 – Agency Projections Form: December 31, 2026"
+     },
+     {
+      "headline": "OPM requires a detailed workbook by February 19, 2027 only from agencies seeking more allocations, conversions or SES redesignations, or proposing reductions.",
+      "what_changes": "Agencies in that group must complete the applicable sections of the Agency Submission Workbook and upload them to OPM Collect. Agencies making none of those requests need not file a Step 2 package unless OPM directs otherwise, and OMB may ask for more information.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Agencies that are not requesting additional allocations, conversions, or SES position redesignations do not need to submit a Step 2 package unless OPM directs otherwise.",
+      "page": 2,
+      "section": "Step 2 – Agency Submission Workbook: February 19, 2027"
+     },
+     {
+      "headline": "OPM says requests for additional allocations must be position-specific and explain why existing capacity cannot meet the need.",
+      "what_changes": "Each request must document mission needs, expected outcomes, current and projected utilization, alignment with workforce priorities, and available resources. The memo points to the Agency Guidance and workbook for the specific supporting information.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Requests for additional allocations must document position-specific mission needs, expected outcomes, current and projected allocation utilization, alignment with workforce priorities, available resources, and an explanation of why existing capacity cannot meet the identified need.",
+      "page": 2,
+      "section": "Step 2 – Agency Submission Workbook: February 19, 2027"
+     },
+     {
+      "headline": "OPM ties this review to its November 24, 2025 memo and tells agencies to align executive resources with headcount reductions and workforce restructuring.",
+      "what_changes": "Agencies must account for what happened to reductions identified in the 2025 review. They must also confirm that executive positions are properly classified and SES positions properly designated.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Agencies must also account for the disposition of reductions identified in the 2025 review and confirm that executive positions are appropriately classified and SES positions are appropriately designated.",
+      "page": 1,
+      "section": "Executive Resources Planning"
+     },
+     {
+      "headline": "OPM will notify agencies of allocation decisions by October 1, 2027 and requires current, accurate ESCS records.",
+      "what_changes": "The memo sets October 1, 2027 as the notification date for allocation decisions. It also tells agencies to keep Executive and Schedule C System records current and accurate.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "OPM will notify agencies of allocation decisions by October 1, 2027.",
+      "page": 2,
+      "section": "Decisions, Data Accuracy and Agency Assistance"
+     }
+    ],
+    "could_not_determine": [
+     "How many SES, SL and ST allocations exist now, or how many are unused, government-wide or by agency.",
+     "How many allocations OPM and OMB expect to cut or approve in this cycle.",
+     "What specific reductions came out of the 2025 review, and which of them did not result in lower authorized allocations.",
+     "What the Agency Guidance, Agency Projections Form and Agency Submission Workbook require in detail; they are attached but not reproduced in the memo.",
+     "What consequences agencies face for missing the deadlines or for inaccurate Executive and Schedule C System (ESCS) records."
+    ]
+   },
+   "model": "claude-sonnet-5-5",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 4063,
+    "output_tokens": 2795
+   },
+   "cost_usd": 0.018,
+   "verification": [
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    }
+   ]
+  }
+ },
+ "crosses": [],
+ "failures": [],
+ "cost_usd": 0.018,
+ "synthesis": {
+  "stories": [
+   {
+    "headline": "OPM tells agencies to justify any new executive slots within existing allocations",
+    "takeaway": "For FY 2028–2029, OPM and OMB will approve additional SES, SL and ST allocations only if an agency shows existing capacity, including unused allocations, cannot meet a critical mission need. Every agency must file projections by December 31, 2026, including an update on 2025-review reductions that never lowered allocations.",
+    "doc_ids": [
+     "D0"
+    ],
+    "key_findings": [
+     "D0.F0",
+     "D0.F2",
+     "D0.F5"
+    ]
+   }
+  ],
+  "routine": [],
+  "problems": [],
+  "cost_usd": 0.0144,
+  "doc_urls": {
+   "D0": "https://www.opm.gov/chcoc/latest-memos/fy-2028-2029-biennial-review-of-executive-allocations.pdf"
+  }
+ }
+}
