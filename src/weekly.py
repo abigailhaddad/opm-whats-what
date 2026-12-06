@@ -32,6 +32,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+HELD_EXIT = 3   # topic-mail's code for a held run: nothing published, the run fails
 sys.path.insert(0, str(ROOT / "src"))
 
 from anthropic.types.message_create_params import MessageCreateParamsNonStreaming  # noqa: E402
@@ -367,29 +368,24 @@ def main() -> int:
             print(f"  {it['title'][:70]} ({why})")
     DIGESTS.mkdir(exist_ok=True)
     out = DIGESTS / (f"{today}.md" if not args.start else f"test-{args.start}.md")
-    collect_errors = []
     errors_file = ROOT / "data" / "collect_errors.json"
-    if errors_file.exists() and not args.start:
-        collect_errors = json.loads(errors_file.read_text())
+    collect_errors = json.loads(errors_file.read_text()) if errors_file.exists() and not args.start else []
+    if collect_errors and not args.from_json:
+        # a source we couldn't read means the week may be incomplete, and a quiet week would look the same (collect.py
+        # fails the run first; this is for a weekly.py run on its own): nothing is written, items stay new
+        print("HELD: sources could not be collected: " + "; ".join(f"{e['source']}: {e['error']}" for e in collect_errors),
+              file=sys.stderr)
+        return HELD_EXIT
     if not items and not args.start and not args.from_json:
         if out.exists():   # a rerun the same day must not replace that day's real digest
             # (old items stay unmarked, so next week's digest lists them)
             print(f"{out.name} already exists and nothing is new; leaving it")
             return 0
-        if collect_errors:   # not a quiet week: a source is down, and that must reach the reader
-            lines = [f"- {e['source']}: {e['error']}" for e in collect_errors]
-            out.write_text(f"# OPM what's what — {today}\n\nNothing new was found, but these sources could not be "
-                           "collected this run, so the week may not be complete:\n\n" + "\n".join(lines) + "\n" + render_not_new(old), encoding="utf-8")
-            if old and not args.dry_run:
-                mark_not_new(store, old, datetime.now(timezone.utc).isoformat(timespec="seconds"))
-                STORE.write_text(json.dumps(store, indent=1, ensure_ascii=False, sort_keys=True))
-            print("sources failed; wrote a short digest saying so")
-            return 0
     reads = [it for it in items if triage(it)[0] == "read"]
     one_lines = [it for it in items if triage(it)[0] == "one_line"]
     print(f"{len(items)} new items: {len(reads)} to read, {len(one_lines)} one line")
 
-    failures, texts = [f"Could not collect {e['source']} this run: {e['error']}" for e in collect_errors], {}
+    failures, texts = [], {}
     for it in reads:
         try:
             texts[it["url"]] = document_text(it)
