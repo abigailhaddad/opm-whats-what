@@ -102,7 +102,7 @@ def collect_fr(since: str) -> list[dict]:
             break
         page += 1
     if len(out) != j.get("count", len(out)):
-        raise SystemExit(f"FR: got {len(out)} documents but API count is {j.get('count')}")
+        raise RuntimeError(f"FR: got {len(out)} documents but API count is {j.get('count')}")
     return out
 
 
@@ -125,7 +125,7 @@ def collect_chco() -> list[dict]:
         out.append({"source": "chco", "url": href, "title": title, "kind": "CHCO memo",
                     "date": parse_date(ctx.get_text(" ", strip=True) if ctx else "")})
     if len(out) < 500:  # the page lists ~2,360 memos; far fewer means the layout changed
-        raise SystemExit(f"CHCO: only {len(out)} memos parsed from {url}; page layout may have changed")
+        raise RuntimeError(f"CHCO: only {len(out)} memos parsed from {url}; page layout may have changed")
     return out
 
 
@@ -155,7 +155,7 @@ def collect_news() -> list[dict]:
             if href not in seen or len(title) > len(seen[href]["title"]):
                 seen[href] = {"source": "news", "url": href, "title": title, "kind": kind, "date": d}
         if not seen:
-            raise SystemExit(f"news: no items parsed from {url}")
+            raise RuntimeError(f"news: no items parsed from {url}")
         out += list(seen.values())
     return out
 
@@ -202,6 +202,8 @@ def collect_reports(max_pages: int = 400) -> list[dict]:
             elif (p.netloc == "www.opm.gov" and p.path.startswith("/about-us/reports-publications/")
                   and href not in visited):
                 queue.append(href if href.endswith("/") else href + "/")
+    if REPORTS_ROOT in out:   # only a failed fetch of the root is recorded under its own URL: the whole source is unreadable
+        raise RuntimeError(f"reports: could not read {REPORTS_ROOT}: {out[REPORTS_ROOT]['error']}")
     if len(visited) >= max_pages:
         print(f"reports: stopped at max_pages={max_pages}; {len(queue)} pages not crawled", file=sys.stderr)
     return list(out.values())
@@ -224,7 +226,7 @@ def main() -> int:
     for name in args.only or COLLECTORS:
         try:
             items = collect_fr(args.since) if name == "fr" else COLLECTORS[name]()
-        except Exception as e:   # one bad source must not lose the others; weekly.py reports it in the digest
+        except Exception as e:   # one bad source must not lose the others (the guards above raise RuntimeError for this)
             print(f"{name}: FAILED ({type(e).__name__}: {e}); continuing with the other sources", file=sys.stderr)
             errors.append({"source": name, "error": f"{type(e).__name__}: {e}"[:300]})
             continue
@@ -244,7 +246,9 @@ def main() -> int:
     print(f"store: {len(store)} items -> {STORE.relative_to(ROOT)}")
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "collect_errors.json").write_text(json.dumps(errors, indent=1))
-    return 1 if errors and len(errors) == len(args.only or COLLECTORS) else 0   # every source failing is a failed run
+    # Any source that couldn't be read holds the week: nonzero, so no digest is written or published and the run's
+    # notify job opens an issue. The other sources are stored and their items stay new for the next run.
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":

@@ -89,13 +89,26 @@ jobs:
         if: ${{ steps.gate.outputs.skip != 'true' && !inputs.check_only }}
         run: python src/weekly.py --cap "${{ github.event.inputs.cap || '3' }}"
 
+      # Blocking (owner's decision 2026-12-05): a quote the audit can't confirm fails the run here, before the commit,
+      # so the digest is not committed or published and notify opens an issue. Nothing is marked read (items.json is
+      # committed with the digest), so the next run reads the same items again.
       - name: Independent audit (second extraction of every quote; writes digests/proof/)
         id: audit
-        continue-on-error: true   # a quote the audit can't confirm doesn't fail the run — see the ⚠️ in the digest itself
         if: ${{ steps.gate.outputs.skip != 'true' && !inputs.check_only }}
         run: |
           d="digests/$DIGEST_DATE"
           [ -f "$d.json" ] && python src/audit.py "$d.json" --append-to "$d.md" || { [ ! -f "$d.json" ]; }
+
+      - name: Keep the unpublished digest and proof for review
+        if: ${{ failure() && steps.gate.outputs.skip != 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: unpublished-digest-${{ github.run_id }}
+          path: |
+            digests/
+            data/collect_errors.json
+          if-no-files-found: ignore
+          retention-days: 30
 
       - name: Commit digest and state
         if: ${{ steps.gate.outputs.skip != 'true' && !inputs.check_only }}
@@ -118,3 +131,16 @@ jobs:
             git commit --allow-empty -m "Keepalive: no commits in $age days"
             git push
           fi
+
+  # Opens an issue (or comments on the open one) when the run fails or is cancelled: an unconfirmed quote, a source
+  # that couldn't be read, a timeout. A manual check_only run is a test and opens nothing.
+  notify:
+    needs: weekly
+    if: always()
+    uses: abigailhaddad/topic-mail/.github/workflows/notify.yml@15335284bae4b61bf3212f8d4fb349de39259eed
+    permissions:
+      issues: write
+    with:
+      result: ${{ needs.weekly.result }}
+      title: Weekly OPM what's what run failed
+      test: ${{ inputs.check_only == true }}

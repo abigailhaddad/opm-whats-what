@@ -133,7 +133,7 @@ def test_collect_survives_one_failing_source_and_records_it(monkeypatch, tmp_pat
     monkeypatch.setattr(collect, "STORE", tmp_path / "data" / "items.json")
     monkeypatch.setattr(collect, "ROOT", tmp_path)
     monkeypatch.setattr(sys, "argv", ["collect.py"])
-    assert collect.main() == 0
+    assert collect.main() == 1   # a source that couldn't be read holds the week (nonzero), the others are still stored
     assert "https://x/n1" in json.loads((tmp_path / "data" / "items.json").read_text())
     errors = json.loads((tmp_path / "data" / "collect_errors.json").read_text())
     assert [e["source"] for e in errors] == ["chco"] and "connection reset" in errors[0]["error"]
@@ -262,3 +262,69 @@ def test_collect_reports_records_every_page_that_links_a_document(monkeypatch):
     assert not_new_reason({**docs["old.pdf"], "first_seen": SEEN})
     assert not_new_reason({**docs["both.pdf"], "first_seen": SEEN}) is None
     assert not_new_reason({**docs["new.pdf"], "first_seen": SEEN}) is None
+
+
+def test_collector_guards_are_exceptions_the_loop_catches(monkeypatch, tmp_path):
+    """The guards used to raise SystemExit, which `except Exception` doesn't catch: one layout change aborted the run
+    before anything was stored."""
+    class Page:
+        text = "<html><body><main><p>nothing here</p></main></body></html>"
+    monkeypatch.setattr(collect, "get", lambda url, **kw: Page())
+    for fn in (collect.collect_chco, collect.collect_news):
+        with pytest.raises(RuntimeError):
+            fn()
+    monkeypatch.setattr(collect, "get", lambda url, **kw: type("J", (), {"json": lambda self: {"results": [], "count": 3}})())
+    with pytest.raises(RuntimeError):
+        collect.collect_fr("2026-11-01")
+    # and through main(): recorded as that source's error, the other source is stored, the run is held
+    monkeypatch.setattr(collect, "COLLECTORS", {"news": lambda: [{"source": "news", "url": "https://x/n1", "title": "N1",
+                                                                  "kind": "News Release", "date": TODAY}],
+                                               "chco": collect.collect_chco})
+    monkeypatch.setattr(collect, "STORE", tmp_path / "data" / "items.json")
+    monkeypatch.setattr(collect, "ROOT", tmp_path)
+    monkeypatch.setattr(sys, "argv", ["collect.py"])
+    monkeypatch.setattr(collect, "get", lambda url, **kw: Page())
+    assert collect.main() == 1
+    errors = json.loads((tmp_path / "data" / "collect_errors.json").read_text())
+    assert [e["source"] for e in errors] == ["chco"] and "only 0 memos" in errors[0]["error"]
+    assert "https://x/n1" in json.loads((tmp_path / "data" / "items.json").read_text())
+
+
+def test_an_unreadable_reports_root_is_a_source_failure(monkeypatch):
+    def get(url, **kw):
+        raise requests.HTTPError("503 Server Error")
+    monkeypatch.setattr(collect, "get", get)
+    with pytest.raises(RuntimeError, match="reports: could not read"):
+        collect.collect_reports()
+
+
+def test_weekly_holds_when_a_source_was_not_collected(monkeypatch, tmp_path, capsys):
+    """No digest, nothing marked read, exit 3."""
+    setup(monkeypatch, tmp_path, [memo("A")])
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "collect_errors.json").write_text(json.dumps([{"source": "chco", "error": "RuntimeError: x"}]))
+    assert weekly.main() == weekly.HELD_EXIT == 3
+    assert "HELD" in capsys.readouterr().err
+    assert not (tmp_path / "digests").exists() or not list((tmp_path / "digests").glob("*.md"))
+    assert digested(tmp_path) == {"Memo A": False}
+
+
+# --------------------------------------------------------------------------- #
+# Workflows: the quote audit blocks, a failed weekly run publishes nothing and notifies
+# --------------------------------------------------------------------------- #
+WF = Path(__file__).resolve().parent.parent / ".github" / "workflows"
+
+
+def test_the_quote_audit_blocks_and_comes_before_the_commit():
+    text = (WF / "weekly.yml").read_text()
+    assert "continue-on-error" not in text and "|| true" not in text
+    assert text.index("Independent audit") < text.index("Commit digest and state")
+
+
+def test_a_failed_weekly_run_notifies_and_does_not_deploy():
+    weekly_yml = (WF / "weekly.yml").read_text()
+    assert "abigailhaddad/topic-mail/.github/workflows/notify.yml@15335284bae4b61bf3212f8d4fb349de39259eed" in weekly_yml
+    assert "needs: weekly" in weekly_yml and "result: ${{ needs.weekly.result }}" in weekly_yml
+    assert "issues: write" in weekly_yml.split("  notify:")[1]
+    site = (WF / "site.yml").read_text()
+    assert "github.event.workflow_run.conclusion == 'success'" in site

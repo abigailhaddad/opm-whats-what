@@ -3,7 +3,8 @@ name: Website and RSS feed
 # Publishes every digest in digests/ as a web page, plus an index and feed.xml (RSS 2.0),
 # to the Cloudflare Pages project named by the CLOUDFLARE_PROJECT variable (default
 # opm-whats-what), served at https://opm-whats-what.abigailhaddad.com/
-# Runs after each weekly run (whatever its outcome: it publishes what is on main), on
+# Runs after each weekly run that succeeded (a failed or held weekly run publishes nothing; what is on main is
+# unchanged), on
 # pushes that change digests/ or the builder, and by hand. A push made by the weekly job's
 # GITHUB_TOKEN does not trigger `push`, hence workflow_run.
 #
@@ -28,6 +29,8 @@ concurrency:
 
 jobs:
   site:
+    # a weekly run that failed (an unconfirmed quote, an unreadable source) must not publish
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
