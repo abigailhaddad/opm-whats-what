@@ -15,8 +15,9 @@ Steps
      on READ_MODEL. The grouping into stories is one small call on SYNTH_MODEL.
   6. Verify every quote against its document and page, twice (confirm.py): a failed one
      is retried once, then left out and counted in the digest.
-     Then a second model checks every printed sentence against the document (claims.py):
-     rewritten once, then removed. Story headlines and takeaways are checked after grouping.
+     A quote that stops mid-sentence is grown to the whole sentence.
+     The digest prints story headlines, links and quotes only; a second model checks each
+     headline against its documents (claims.py).
   7. Write digests/<date>.md; mark items digested. <date> is today (UTC on the
      runner) or $DIGEST_DATE, which the workflow sets once per run.
 
@@ -41,7 +42,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from anthropic.types.message_create_params import MessageCreateParamsNonStreaming  # noqa: E402
 from anthropic.types.messages.batch_create_params import Request  # noqa: E402
 
-from claims import check_documents, check_stories  # noqa: E402
+from claims import check_stories  # noqa: E402
 from confirm import Held, confirm, note  # noqa: E402
 from fetch_text import document_text, own_summary  # noqa: E402
 from synthesize import synthesize  # noqa: E402
@@ -124,92 +125,53 @@ def poll(client, batch_id: str, max_hours: float = 5.0):
 
 def render(today: str, reads: list[dict], one_lines: list[dict], results: dict, crosses: list,
            failures: list[str], cost: float, store: dict, capped: str | None, left_out=()) -> str:
-    L = [f"# OPM what's what — {today}", ""]
-    n_find = sum(len(r["findings"]["items"]) for r in results.values())
-    L.append(f"{len(reads)} documents read in full, {len(one_lines)} listed in one line. "
-             f"{n_find} findings, ranked by what each document's own summary leaves out. "
-             f"Every quote is checked against the document; a ⚠️ marks one that didn't check out.")
+    """The plain list, used when the grouping call fails: each document's title and its quotes."""
+    L = [f"# OPM what's what — {today}", "", f"{len(reads)} new documents. {QUOTES_LINE}"]
     if note(left_out):
         L += ["", note(left_out)]
     if capped:
         L += ["", f"**Not read this week:** {capped}"]
-    # This week in brief: per document (longest first), its first two findings that
-    # the document's own summary leaves out or contradicts, in the model's order.
-    brief = []
-    for it in sorted(reads, key=lambda it: -(it.get("pages") or 0)):
+    for it in reads:
+        L += ["", f"## [{it['title']}]({it['url']})", "*" + f"{it.get('kind') or it['source']}, {it.get('date')}" + "*", ""]
         r = results.get(it["url"])
         if not r:
+            L.append("_Not read (see notes at the end)._")
             continue
-        picks = [(i, v) for i, v in zip(r["findings"]["items"], r["verification"])
-                 if i["summary_status"] in ("opposite", "absent") and v["status"] == "ok"]
-        picks = picks[:2] if it.get("kind") in ("Rule", "Proposed Rule") else picks[:1]
-        brief += [f"- {i['headline']} — [{it['title']}](#{anchor(it['title'])})" for i, _ in picks]
-    flagged_brief = [(c, x) for c, r_, x in crosses if x["findings"]["describes_this_rule"] and x["findings"]["discrepancies"]]
-    for c, x in flagged_brief:
-        for d in x["findings"]["discrepancies"]:
-            brief.insert(0, f"- **{c.get('kind')} conflicts with the rule on {d['topic'].lower()}** — [{c['title']}]({c['url']})")
-    if brief:
-        L += ["", "## This week in brief", ""] + brief[:12]
-    # Cross-checks first: they are the most likely to be news
-    flagged = [(c, r, x) for c, r, x in crosses if x["findings"]["describes_this_rule"]
-               and x["findings"]["discrepancies"]]
-    if flagged:
-        L += ["", "## Press releases and memos vs. the rules they describe", ""]
-        for c, r, x in flagged:
-            f = x["findings"]
-            L.append(f"**[{c['title']}]({c['url']})** ({c.get('kind')}, {c.get('date')}) vs. "
-                     f"[{r['title']}]({r['url']}) ({r.get('date')})")
-            for d, v in zip(f["discrepancies"], x["verification"]):
-                warn = "" if tuple(v) == ("ok", "ok") else " ⚠️ quote not verified"
-                L.append(f"- **Conflict — {d['topic']}.** {c.get('kind', 'Companion')}: “{_flat_quote(d['companion_quote'])}” "
-                         f"(p. {d['companion_page']}) · Rule: “{_flat_quote(d['rule_quote'])}” (p. {d['rule_page']}){warn}")
-            L.append("")
-    # Documents
-    order = sorted(reads, key=lambda it: (it["source"] != "fr", it.get("kind") not in ("Rule", "Proposed Rule"),
-                                          it.get("date") or ""))
-    L += ["## Documents", ""]
-    for it in order:
-        r = results.get(it["url"])
-        meta = [it.get("kind") or it["source"], it.get("date") or "first seen " + it["first_seen"][:10]]
-        if it.get("pages"):
-            meta.append(f"{it['pages']} pp")
-        if it.get("comments_close"):
-            meta.append(f"comments close {it['comments_close']}")
-        L += [f"### [{it['title']}]({it['url']})", "*" + " · ".join(meta) + "*", ""]
-        if not r:
-            L += ["_Not read (see notes at the end)._", ""]
-            continue
-        f = r["findings"]
-        L += [f["plain_summary"], ""]
-        items = sorted(zip(f["items"], r["verification"]), key=lambda iv: STATUS_RANK[iv[0]["summary_status"]])
-        for itm, v in items:
-            warn = "" if v["status"] == "ok" else f" ⚠️ quote {v['status'].replace('_', ' ')}"
-            who = "" if itm["speaker"] == "OPM" else f" (quoted passage: {itm['speaker'].replace('_', ' ')})"
-            headline = _flat(itm["headline"]).rstrip(".")
-            L.append(f"- **{headline}**{who}. {itm['what_changes']} "
-                     f"> “{_flat_quote(itm['quote'])}” (p. {itm['page']}){warn}".replace(" > ", "  \n  > "))
-        L.append("")
+        for f in r["findings"]["items"][:3]:
+            L += [_quote_md(f), ""]
     if one_lines:
-        L += ["## Also new (not read)", ""]
+        L += ["", "## Also new (not read)", ""]
         L += [f"- [{it['title']}]({it['url']}) — {it.get('kind') or it['source']}, "
-              f"{it.get('date') or 'first seen ' + it['first_seen'][:10]} ({triage(it)[1]})" for it in one_lines]
-        L.append("")
-    soon = sorted([v for v in store.values() if v["source"] == "fr" and v.get("comments_close")
-                   and today <= v["comments_close"] <= (date.fromisoformat(today) + timedelta(days=45)).isoformat()],
-                  key=lambda v: v["comments_close"])
-    if soon:
-        L += ["## Comment periods closing soon", ""]
-        L += [f"- **{v['comments_close']}** — [{v['title']}]({v['url']})" for v in soon]
-        L.append("")
-    L += ["---", f"{MODELS_LINE} Cost this run: ${cost:.2f}."]
+              f"{it.get('date') or 'first seen ' + it['first_seen'][:10]}" for it in one_lines]
+    L += _closing_soon(today, store)
+    L += ["", "---", f"{MODELS_LINE} Cost this run: ${cost:.2f}."]
     if failures:
         L += ["", "**Problems this run:**"] + [f"- {x}" for x in failures]
     return "\n".join(L) + "\n"
 
 
+QUOTES_LINE = "Headlines are written by Claude; everything indented is quoted from the document."
+
+
+def _quote_md(f: dict) -> str:
+    q = _flat_quote(f["quote"]).replace("``", "“").replace("''", "”")
+    start = "…" if q[:1].islower() else ""
+    end = "" if re.search(r"""[.!?]["”')\]]*$""", q) else "…"
+    return f"> “{start}{q}{end}” (p. {f['page']})"
+
+
+def _closing_soon(today: str, store: dict) -> list[str]:
+    last = (date.fromisoformat(today) + timedelta(days=45)).isoformat()
+    soon = sorted([v for v in store.values() if v["source"] == "fr" and v.get("comments_close")
+                   and today <= v["comments_close"] <= last], key=lambda v: v["comments_close"])
+    if not soon:
+        return []
+    return ["", "## Comment periods closing soon", ""] + [f"- [{v['title']}]({v['url']}) ({v['comments_close']})" for v in soon]
+
+
 MODELS_LINE = (f"Reading: {READ_MODEL} (batch, effort {READ_EFFORT}); "
                f"grouping into stories: {SYNTH_MODEL} (effort {SYNTH_EFFORT}); "
-               f"sentences checked against the documents by {SYNTH_MODEL}.")
+               f"headlines checked against the documents by {SYNTH_MODEL}.")
 
 
 def render_not_new(old: list[tuple[dict, str]]) -> str:
@@ -245,79 +207,33 @@ def _flat_quote(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def _finding_md(f: dict, v: dict, with_quote: bool) -> str:
-    # headline is a full sentence now; strip its own period so it doesn't double up
-    # against the period this template adds after the closing **.
-    f = {**f, "what_changes": _flat(f["what_changes"]), "headline": _flat(f["headline"]).rstrip(".")}
-    warn = "" if v["status"] == "ok" else f" ⚠️ quote {v['status'].replace('_', ' ')}"
-    who = "" if f["speaker"] == "OPM" else f" (quoted passage: {f['speaker'].replace('_', ' ')})"
-    s = f"- **{f['headline']}**{who}. {f['what_changes']}"
-    if with_quote:
-        s += f"  \n  > “{_flat_quote(f['quote'])}” (p. {f['page']}){warn}"
-    else:
-        s += f" (p. {f['page']}{warn})"   # key findings are always verified; warn is empty
-    return s
-
-
 def render_stories(today, syn, results, crosses, one_lines, failures, cost, store, capped, left_out=()) -> str:
+    """Headlines, document links and quotes. No model-written summaries (2026-12-07: they kept overstating)."""
     docs, fmap = syn["docs"], syn["fmap"]
     n_docs = len(docs)
     if not docs and not one_lines and not failures and not capped:
         # first line is a marker the workflow checks to skip opening an issue
         return f"NOTHING NEW\n\n# OPM what's what — {today}\n\nNothing new from OPM this week.\n"
-    L = [f"# OPM what's what — {today}", ""]
-    L.append(f"{n_docs} new document{'s' if n_docs != 1 else ''} this week.")
-    if any(v["status"] != "ok" for r in results.values() for v in r["verification"]):
-        L.append("⚠️ means a quote didn't match the document.")
+    L = [f"# OPM what's what — {today}", "",
+         f"{n_docs} new document{'s' if n_docs != 1 else ''} this week. {QUOTES_LINE}"]
     if note(left_out):
         L += ["", note(left_out)]
     if capped:
         L += ["", f"**Not read this week:** {capped}"]
-    cross_by_doc = {}
-    for c, rule, x in crosses:
-        cross_by_doc.setdefault(c["url"], []).append((c, rule, x))
     for n, story in enumerate(syn["stories"], 1):
-        its = [docs[d] for d in story["doc_ids"]]
         L += ["", f"## {n}. {story['headline']}", ""]
-        if story["takeaway"]:
-            L += [story["takeaway"], ""]
-        L.append("*" + " · ".join(f"[{it['title']}]({it['url']}) ({it.get('kind')}, {it.get('date')})" for it in its) + "*")
-        L.append("")
+        for d in story["doc_ids"]:
+            it = docs[d]
+            L += [f"[{it['title']}]({it['url']}) ({it.get('kind')}, {it.get('date')})", ""]
         for fid in story["key_findings"]:
-            it, f, v = fmap[fid]
-            if fid.startswith("X"):
-                d = f["conflict"]
-                L.append(f"- **{f['headline']}.** {it.get('kind')}: “{_flat_quote(d['companion_quote'])}” (p. {d['companion_page']}) · "
-                         f"Rule: “{_flat_quote(d['rule_quote'])}” (p. {d['rule_page']})")
-            else:
-                L.append(_finding_md(f, v, with_quote=False))
-        # Everything else for this story, collapsed
-        body, total = [], 0
-        for it in its:
-            r = results.get(it["url"])
-            if not r:
-                continue
-            total += len(r["findings"]["items"])
-            summary = r["findings"]["plain_summary"]
-            body += [f"**{it['title']}**" + (f" — {summary}" if summary else ""), ""]
-            for f, v in zip(r["findings"]["items"], r["verification"]):   # model's importance order
-                body.append(_finding_md(f, v, with_quote=True))
-            body.append("")
-        if body:
-            L += ["", f"<details><summary>All findings ({total}) and quotes</summary>", ""] + body + ["</details>"]
+            if not fid.startswith("X"):
+                L += [_quote_md(fmap[fid][1]), ""]
     routine = [docs[d] for d in syn["routine"]]
     if routine or one_lines:
-        L += ["", "## Routine", ""]
-        L += [f"- [{it['title']}]({it['url']}) — {it.get('kind')}, {it.get('date')}: "
-              f"{results[it['url']]['findings']['plain_summary']}" for it in routine]
-        L += [f"- [{it['title']}]({it['url']}) — {it.get('kind') or it['source']}, "
-              f"{it.get('date') or 'first seen ' + it['first_seen'][:10]} ({triage(it)[1]}; not read)" for it in one_lines]
-    soon = sorted([v for v in store.values() if v["source"] == "fr" and v.get("comments_close")
-                   and today <= v["comments_close"] <= (date.fromisoformat(today) + timedelta(days=45)).isoformat()],
-                  key=lambda v: v["comments_close"])
-    if soon:
-        L += ["", "## Comment periods closing soon", ""]
-        L += [f"- [{v['title']}]({v['url']}) ({v['comments_close']})" for v in soon]
+        L += ["", "## Also new", ""]
+        L += [f"- [{it['title']}]({it['url']}) ({it.get('kind') or it['source']}, "
+              f"{it.get('date') or 'first seen ' + it['first_seen'][:10]})" for it in routine + one_lines]
+    L += _closing_soon(today, store)
     L += ["", "---", f"{MODELS_LINE} Cost this run: ${cost:.2f}."]
     probs = failures + syn.get("problems", [])
     if probs:
@@ -387,15 +303,7 @@ def main() -> int:
             texts[it["url"]] = document_text(it)
         except Exception as e:  # listed in the digest, never silently dropped
             failures.append(f"Couldn't fetch [{it['title']}]({it['url']}): {e}")
-    pairs = [(c, r) for c, r in pair_companions(reads, store) if c["url"] in texts]
-    for _c, r in pairs:
-        if r["url"] not in texts:
-            try:
-                texts[r["url"]] = document_text(r)
-            except Exception as e:
-                failures.append(f"Couldn't fetch rule for cross-check [{r['title']}]({r['url']}): {e}")
-    pairs = [(c, r) for c, r in pairs if r["url"] in texts]
-    print(f"cross-checks: {len(pairs)}", *[f"\n  {c['title'][:60]} <-> {r['title'][:60]}" for c, r in pairs])
+    pairs = []   # the release-vs-rule comparison is off (2026-12-07): the digest prints headlines and quotes only
 
     if args.from_json:
         raw = json.loads(Path(args.from_json).read_text())
@@ -472,12 +380,11 @@ def main() -> int:
     by_url = {**{v["url"]: v for v in store.values()}, **{it["url"]: it for it in reads}}
     try:
         left_out, retry_cost = confirm(client, READ_MODEL, READ_EFFORT, results, crosses, texts, by_url)
-        claim_log, claim_cost = check_documents(client, results, crosses, texts, by_url, left_out)
     except Held as e:   # nothing is published or marked read; the next run reads the same items again
         print(f"HELD: {e}", file=sys.stderr)
         return HELD_EXIT
-    cost += retry_cost + claim_cost
-    raw.update(left_out=left_out, claim_flags=claim_log, cost_usd=round(cost, 4),
+    cost += retry_cost
+    raw.update(left_out=left_out, claim_flags=[], cost_usd=round(cost, 4),
                crosses=[(c["url"], r["url"], x) for c, r, x in crosses])
     if note(left_out):
         print(note(left_out))

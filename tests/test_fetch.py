@@ -3,7 +3,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 import pytest
 
-import claims
 import fetch_text
 
 CAPTCHA = ("<html><body><h2>Request Access</h2><p>Your request has been flagged as potentially automated. Please "
@@ -47,12 +46,3 @@ def test_captcha_on_a_web_page_is_an_error(monkeypatch, tmp_path):
     serve(monkeypatch, tmp_path, {"fr": CAPTCHA})
     with pytest.raises(fetch_text.BlockedPage):
         fetch_text.document_text({"source": "news", "url": "https://www.opm.gov/news/x/"})
-
-
-def test_omission_remarks_are_caught():
-    def hit(detail):
-        return bool(claims.omission_remarks([{"id": "a", "text": "h", "detail": detail}]))
-    assert hit("The release points readers to a link to apply, and gives no number of positions or pay.")
-    assert hit("The memo's lead-in does not mention appeals.")
-    assert not hit("OPM encourages, but does not require, agencies to name a coordinator.")
-    assert not hit("The rule does not apply to category rating.")

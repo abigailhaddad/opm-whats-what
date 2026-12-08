@@ -23,47 +23,28 @@ def fake(monkeypatch, bad_words=("WRONG",), fixed="right"):
     monkeypatch.setattr(claims, "rewrite", rewrite)
 
 
-def results(*headlines, summary="s"):
-    return {URL: {"findings": {"items": [{"headline": h, "what_changes": "d", "quote": "q", "page": 1} for h in headlines],
-                               "plain_summary": summary, "could_not_determine": []},
-                  "verification": [{"status": "ok"}] * len(headlines)}}
+def story(headline):
+    return [{"headline": headline, "takeaway": "unchecked prose", "doc_ids": ["D0"]}]
 
 
-def test_failed_finding_is_rewritten_and_quote_kept(monkeypatch):
-    fake(monkeypatch)
-    res, left = results("fine", "WRONG"), []
-    log, _ = claims.check_documents(None, res, [], TEXTS, ITEMS, left)
-    items = res[URL]["findings"]["items"]
-    assert [x["headline"] for x in items] == ["fine", "right"] and items[1]["quote"] == "q"
-    assert left == [] and log[0]["problem"] == "no"
-
-
-def test_still_unsupported_after_rewrite_is_removed_and_counted(monkeypatch):
-    fake(monkeypatch, fixed="WRONG again")
-    res, left = results("fine", "WRONG"), []
-    claims.check_documents(None, res, [], TEXTS, ITEMS, left)
-    assert [x["headline"] for x in res[URL]["findings"]["items"]] == ["fine"]
-    assert len(res[URL]["verification"]) == 1 and len(left[0]["findings"]) == 1
-
-
-def test_unsupported_summary_that_stays_wrong_is_not_printed(monkeypatch):
-    fake(monkeypatch, fixed="WRONG")
-    res = results("fine", summary="WRONG")
-    claims.check_documents(None, res, [], TEXTS, ITEMS, [])
-    assert res[URL]["findings"]["plain_summary"] == ""
-
-
-def test_story_that_stays_wrong_falls_back_to_the_title(monkeypatch):
-    fake(monkeypatch, fixed="WRONG")
-    stories = [{"headline": "WRONG", "takeaway": "t", "doc_ids": ["D0"]}]
+def run(stories):
     claims.check_stories(None, stories, {"D0": ITEMS[URL]}, TEXTS)
-    assert (stories[0]["headline"], stories[0]["takeaway"]) == ("Memo", "")
+    return stories[0]["headline"], stories[0]["takeaway"]
 
 
-def test_most_findings_removed_holds(monkeypatch):
+def test_good_headline_kept_and_takeaway_cleared(monkeypatch):
+    fake(monkeypatch)
+    assert run(story("fine")) == ("fine", "")
+
+
+def test_failed_headline_is_rewritten(monkeypatch):
+    fake(monkeypatch)
+    assert run(story("WRONG")) == ("right", "")
+
+
+def test_headline_that_stays_wrong_becomes_the_title(monkeypatch):
     fake(monkeypatch, fixed="WRONG")
-    with pytest.raises(Held):
-        claims.check_documents(None, results("WRONG", "WRONG", "fine"), [], TEXTS, ITEMS, [])
+    assert run(story("WRONG")) == ("Memo", "")
 
 
 def test_missing_verdict_holds(monkeypatch):

@@ -16,7 +16,7 @@ from pydantic import BaseModel
 
 import audit
 from read import parse_message
-from verify import check
+from verify import check, extend
 
 
 class Held(RuntimeError):
@@ -124,6 +124,16 @@ def confirm(client, model: str, effort: str, results: dict, crosses: list, texts
             removed(url, items[i])
         r["findings"]["items"] = [f for i, f in enumerate(items) if i not in failed]
         r["verification"] = [v for i, v in enumerate(verification) if i not in failed]
+
+    # whole sentences: a quote that stops mid-sentence is grown, if the longer one still passes both checks
+    for url, r in results.items():
+        for i, f in enumerate(r["findings"]["items"]):
+            longer = extend(texts[url], f["quote"])
+            if longer != f["quote"]:
+                candidate = {**f, "quote": longer}
+                v = check(texts[url], [candidate])[0]
+                if v["status"] == "ok" and second_check(source(url), candidate):
+                    r["findings"]["items"][i], r["verification"][i] = candidate, v
 
     # cross-check conflicts carry two quotes; no retry, an unconfirmed one is removed
     for c_item, rule_item, x in crosses:

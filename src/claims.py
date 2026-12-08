@@ -1,20 +1,11 @@
-"""Do the model-written sentences follow from the documents? A second model checks every one that gets printed.
+"""Does each story headline follow from its documents? The only model-written sentences the digest prints.
 
-Quote checks (confirm.py) show the quotes are real, not that the sentences around them are right (2026-12-07: "may
-submit an appeal by email" became "appeals go by email" under an accurate quote). The checker is a different model
-from the writer. Same rule as for quotes: a sentence that fails gets one rewrite and one re-check, then it is removed.
-
-  findings            rewritten once; still failing: left out and counted in the digest
-  document summaries  rewritten once; still failing: not printed
-  conflicts between a release or memo and its rule: a failing one is removed (no rewrite)
-  story headline and takeaway  rewritten once; still failing: the document's own title and no takeaway
-
-A checker or rewrite call that breaks, or gives no verdict for something, stops the run (confirm.Held).
+A different model from the writer checks it. One that fails gets one rewrite and one re-check, then is replaced by the
+document's own title. A checker or rewrite call that breaks, or gives no verdict, stops the run (confirm.Held).
 """
 from __future__ import annotations
 
 import json
-import re
 
 from pydantic import BaseModel
 
@@ -91,19 +82,6 @@ Keep the id. text is the main sentence or headline; detail is the longer part (e
 {documents}"""
 
 
-# Remarks about what a document leaves out, caught in code as well because the model checker let one through
-# (2026-12-07: "The release ... gives no number of positions, pay, or application deadline").
-OMISSION = re.compile(
-    r"\b(release|memo|memorandum|document|summary|preamble|rule|text|notice|handbook|guidance|lead-in)\b[^.]{0,200}?"
-    r"\b(gives? no|does not (say|mention|describe|state|name|specify|explain|give)|"
-    r"doesn't (say|mention|describe|state|name|specify|explain|give)|says nothing|is silent|omits|leaves out)\b", re.I)
-
-
-def omission_remarks(entries: list[dict]) -> dict[str, str]:
-    return {e["id"]: "It remarks on what a document does not say; delete that remark."
-            for e in entries if OMISSION.search(e["text"] + ". " + e["detail"])}
-
-
 def _call(client, model: str, effort: str, prompt: str, schema: dict, parsed) -> tuple[dict, float]:
     with client.messages.stream(
         model=model, max_tokens=32000,
@@ -143,7 +121,6 @@ def check_entries(client, entries: list[dict], docs, no_rewrite=()) -> tuple[dic
     entries: [{"id", "text", "detail"}]. -> ({id: new entry, or None to remove}, [log of every flag], cost)."""
     try:
         bad, cost = judge(client, entries, docs)
-        bad = {**bad, **omission_remarks(entries)}
         changes = {i: None for i in bad}
         log = [{**e, "problem": bad[e["id"]]} for e in entries if e["id"] in bad]
         retry = [x for x in log if x["id"] not in no_rewrite]
@@ -154,7 +131,6 @@ def check_entries(client, entries: list[dict], docs, no_rewrite=()) -> tuple[dic
                      for x in retry if x["id"] in new and new[x["id"]]["text"].strip()]
             if again:
                 still, c = judge(client, again, docs)
-                still = {**still, **omission_remarks(again)}
                 cost += c
                 for e in again:
                     entry = next(x for x in log if x["id"] == e["id"])
@@ -168,71 +144,19 @@ def check_entries(client, entries: list[dict], docs, no_rewrite=()) -> tuple[dic
     return changes, log, cost
 
 
-def check_documents(client, results: dict, crosses: list, texts: dict, items_by_url: dict,
-                    left_out: list[dict]) -> tuple[list[dict], float]:
-    """Edits results and crosses in place, adds removed findings to left_out. -> (log, cost)."""
-    log, cost, total = [], 0.0, 0
-    for url, r in results.items():
-        f = r["findings"]
-        entries = [{"id": f"F{i}", "text": x["headline"], "detail": x["what_changes"]} for i, x in enumerate(f["items"])]
-        entries += [{"id": "S", "text": f["plain_summary"], "detail": ""}]
-        changes, flags, c = check_entries(client, entries, [(items_by_url[url]["title"], texts[url])])
-        cost += c
-        log += [{**x, "url": url} for x in flags]
-        total += len(f["items"])
-        drop = set()
-        for i, x in enumerate(f["items"]):
-            if f"F{i}" in changes:
-                new = changes[f"F{i}"]
-                if new:
-                    x["headline"], x["what_changes"] = new["text"], new["detail"]
-                else:
-                    drop.add(i)
-                    entry = next((e for e in left_out if e["url"] == url), None)
-                    if not entry:
-                        entry = {"url": url, "title": items_by_url[url]["title"], "findings": []}
-                        left_out.append(entry)
-                    entry["findings"].append(dict(x))
-        f["items"] = [x for i, x in enumerate(f["items"]) if i not in drop]
-        r["verification"] = [v for i, v in enumerate(r["verification"]) if i not in drop]
-        if "S" in changes:
-            f["plain_summary"] = changes["S"]["text"] if changes["S"] else ""
-
-    for c_item, rule_item, x in crosses:
-        f = x["findings"]
-        if not (f["describes_this_rule"] and f["discrepancies"]):
-            continue
-        entries = [{"id": f"D{i}", "text": f"They conflict on {d['topic']}",
-                     "detail": f"{c_item.get('kind')} says: {d['companion_says']} Rule says: {d['rule_says']}"}
-                    for i, d in enumerate(f["discrepancies"])]
-        docs = [(it["title"], texts[it["url"]]) for it in (c_item, rule_item)]
-        changes, flags, c = check_entries(client, entries, docs, no_rewrite={e["id"] for e in entries})
-        cost += c
-        log += [{**y, "url": c_item["url"]} for y in flags]
-        keep = [i for i in range(len(f["discrepancies"])) if f"D{i}" not in changes]
-        f["discrepancies"] = [f["discrepancies"][i] for i in keep]
-        x["verification"] = [x["verification"][i] for i in keep]
-
-    n_out = sum(len(e["findings"]) for e in left_out)
-    kept = sum(len(r["findings"]["items"]) for r in results.values())
-    if total and n_out > kept:
-        raise Held(f"{n_out} findings removed and only {kept} kept after the checks")
-    return log, cost
-
-
 def check_stories(client, stories: list[dict], docs: dict, texts: dict) -> tuple[list[dict], float]:
-    """Story headlines and takeaways against their documents; edits stories in place. -> (log, cost)."""
+    """Each story headline against its documents; edits stories in place. -> (log, cost).
+    Takeaways are not printed, so they are cleared and never saved unchecked."""
     log, cost = [], 0.0
     for n, story in enumerate(stories):
+        story["takeaway"] = ""
         its = [docs[d] for d in story["doc_ids"]]
-        if not its or (not story["takeaway"] and story["headline"] == its[0]["title"]):
+        if not its or story["headline"] == its[0]["title"]:
             continue
-        entries = [{"id": "T", "text": story["headline"], "detail": story["takeaway"]}]
+        entries = [{"id": "T", "text": story["headline"], "detail": ""}]
         changes, flags, c = check_entries(client, entries, [(it["title"], texts[it["url"]]) for it in its])
         cost += c
         log += [{**x, "id": f"story {n + 1}", "url": its[0]["url"]} for x in flags]
         if "T" in changes:
-            new = changes["T"]
-            story["headline"] = new["text"] if new else its[0]["title"]
-            story["takeaway"] = new["detail"] if new else ""
+            story["headline"] = changes["T"]["text"] if changes["T"] else its[0]["title"]
     return log, cost

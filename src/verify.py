@@ -103,3 +103,35 @@ def check(raw_text: str, items: list[dict]) -> list[dict]:
             best = difflib.SequenceMatcher(None, q, doc.full[pos_best:pos_best + len(q)]).ratio()
         out.append({"status": "not_found", "detail": f"closest passage similarity {best:.2f}"})
     return out
+
+
+_END = re.compile(r"""[.!?]["')\]]*(?=\s+["'(\[\u2022]*[A-Z]|\s*$)""")
+_ABBREV = re.compile(r"(?:\b(?:U\.S|U\.S\.C|C\.F\.R|Sec|Secs|Pub|No|Dr|Mr|Ms|Vol|Stat|e\.g|i\.e|etc|v)|\b[A-Z])$")
+MAX_EXTEND = 500   # characters added on either side; a table or list with no sentence end stays as quoted
+
+
+def _sentence_ends(s: str) -> list[int]:
+    return [m.end() for m in _END.finditer(s) if not (s[m.start()] == "." and _ABBREV.search(s[:m.start()]))]
+
+
+def extend(raw_text: str, quote: str) -> str:
+    """The quote grown to whole sentences from the document's own text, or unchanged if it already is one or no
+    sentence boundary is near. Models stop quotes at page breaks and list separators ("...must be", "; and")."""
+    full = PagedText(raw_text).full
+    q = norm(quote)
+    q = next((x for x in quote_variants(q) if x in full), None)
+    if not q or len(re.findall(r"\d+\s*[-\u2013]\s*\d+\s+[A-Z]", q)) >= 2:   # rows of a table: no sentences to complete
+        return quote
+    a = full.find(q)
+    b = a + len(q)
+    new_a, new_b = a, b
+    if not re.search(r"""[.!?]["')\]]*$""", q):
+        after = [e for e in _sentence_ends(full) if b < e <= b + MAX_EXTEND]
+        if after:
+            new_b = after[0]
+    if q[:1].islower():
+        window = full[max(0, a - MAX_EXTEND):a]
+        marks = [m.end() for m in re.finditer("\u2022\\s*", window)] + _sentence_ends(window.rstrip())
+        if marks:
+            new_a = a - len(window) + max(marks)
+    return quote if (new_a, new_b) == (a, b) else full[new_a:new_b].strip()
