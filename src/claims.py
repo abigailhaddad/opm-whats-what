@@ -6,7 +6,7 @@ from the writer. Same rule as for quotes: a sentence that fails gets one rewrite
 
   findings            rewritten once; still failing: left out and counted in the digest
   document summaries  rewritten once; still failing: not printed
-  "doesn't say" and "doesn't mention" lines: a failing one is removed (no rewrite)
+  conflicts between a release or memo and its rule: a failing one is removed (no rewrite)
   story headline and takeaway  rewritten once; still failing: the document's own title and no takeaway
 
 A checker or rewrite call that breaks, or gives no verdict for something, stops the run (confirm.Held).
@@ -64,7 +64,9 @@ An entry is unsupported if a careful reader of the documents would call any part
   unless the text plainly shows it;
 - a claim that two provisions or documents are inconsistent, conflict or are left unreconciled, unless a document says so
   itself: two rules that deal with different moments or conditions are not inconsistent;
-- "the summary doesn't mention X" or "the document doesn't say X" when it does.
+- any remark about what a summary, lead-in, preamble, text or document does not mention, say, name or explain;
+- a change that takes effect on a later date, described as done or in effect, where neither the entry's text nor its
+  detail gives that date (check the headline and detail together, not separately);
 Plain paraphrase, shortening and plain-English wording are fine when the meaning is unchanged. Do not flag style, or
 what an entry leaves out unless leaving it out makes the sentence false.
 
@@ -158,9 +160,7 @@ def check_documents(client, results: dict, crosses: list, texts: dict, items_by_
         f = r["findings"]
         entries = [{"id": f"F{i}", "text": x["headline"], "detail": x["what_changes"]} for i, x in enumerate(f["items"])]
         entries += [{"id": "S", "text": f["plain_summary"], "detail": ""}]
-        silent = {f"N{i}": s for i, s in enumerate(f["could_not_determine"])}
-        entries += [{"id": i, "text": f"The document doesn't say: {s}", "detail": ""} for i, s in silent.items()]
-        changes, flags, c = check_entries(client, entries, [(items_by_url[url]["title"], texts[url])], no_rewrite=silent)
+        changes, flags, c = check_entries(client, entries, [(items_by_url[url]["title"], texts[url])])
         cost += c
         log += [{**x, "url": url} for x in flags]
         total += len(f["items"])
@@ -181,22 +181,18 @@ def check_documents(client, results: dict, crosses: list, texts: dict, items_by_
         r["verification"] = [v for i, v in enumerate(r["verification"]) if i not in drop]
         if "S" in changes:
             f["plain_summary"] = changes["S"]["text"] if changes["S"] else ""
-        f["could_not_determine"] = [s for i, s in enumerate(f["could_not_determine"]) if f"N{i}" not in changes]
 
     for c_item, rule_item, x in crosses:
         f = x["findings"]
-        if not (f["describes_this_rule"] and (f["left_out"] or f["discrepancies"])):
+        if not (f["describes_this_rule"] and f["discrepancies"]):
             continue
-        entries = [{"id": f"L{i}", "text": f"The rule does this and the {c_item.get('kind')} doesn't mention it: {s}",
-                    "detail": ""} for i, s in enumerate(f["left_out"])]
-        entries += [{"id": f"D{i}", "text": f"They conflict on {d['topic']}",
+        entries = [{"id": f"D{i}", "text": f"They conflict on {d['topic']}",
                      "detail": f"{c_item.get('kind')} says: {d['companion_says']} Rule says: {d['rule_says']}"}
                     for i, d in enumerate(f["discrepancies"])]
         docs = [(it["title"], texts[it["url"]]) for it in (c_item, rule_item)]
         changes, flags, c = check_entries(client, entries, docs, no_rewrite={e["id"] for e in entries})
         cost += c
         log += [{**y, "url": c_item["url"]} for y in flags]
-        f["left_out"] = [s for i, s in enumerate(f["left_out"]) if f"L{i}" not in changes]
         keep = [i for i in range(len(f["discrepancies"])) if f"D{i}" not in changes]
         f["discrepancies"] = [f["discrepancies"][i] for i in keep]
         x["verification"] = [x["verification"][i] for i in keep]

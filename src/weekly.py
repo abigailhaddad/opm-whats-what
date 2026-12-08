@@ -152,7 +152,7 @@ def render(today: str, reads: list[dict], one_lines: list[dict], results: dict, 
         L += ["", "## This week in brief", ""] + brief[:12]
     # Cross-checks first: they are the most likely to be news
     flagged = [(c, r, x) for c, r, x in crosses if x["findings"]["describes_this_rule"]
-               and (x["findings"]["discrepancies"] or x["findings"]["left_out"])]
+               and x["findings"]["discrepancies"]]
     if flagged:
         L += ["", "## Press releases and memos vs. the rules they describe", ""]
         for c, r, x in flagged:
@@ -163,11 +163,6 @@ def render(today: str, reads: list[dict], one_lines: list[dict], results: dict, 
                 warn = "" if tuple(v) == ("ok", "ok") else " ⚠️ quote not verified"
                 L.append(f"- **Conflict — {d['topic']}.** {c.get('kind', 'Companion')}: “{_flat_quote(d['companion_quote'])}” "
                          f"(p. {d['companion_page']}) · Rule: “{_flat_quote(d['rule_quote'])}” (p. {d['rule_page']}){warn}")
-            if f["left_out"]:
-                k = c.get("kind") or "companion"
-                k = k if k.startswith("CHCO") else k.lower()
-                L.append(f"- **What the rule does that the {k} doesn't mention:**")
-                L += [f"  - {x_.rstrip('.')}" for x_ in f["left_out"]]
             L.append("")
     # Documents
     order = sorted(reads, key=lambda it: (it["source"] != "fr", it.get("kind") not in ("Rule", "Proposed Rule"),
@@ -193,8 +188,6 @@ def render(today: str, reads: list[dict], one_lines: list[dict], results: dict, 
             headline = _flat(itm["headline"]).rstrip(".")
             L.append(f"- **{headline}**{who}. {itm['what_changes']} "
                      f"> “{_flat_quote(itm['quote'])}” (p. {itm['page']}){warn}".replace(" > ", "  \n  > "))
-        if f["could_not_determine"]:
-            L.append("- _The document doesn't say:_ " + "; ".join(f["could_not_determine"]))
         L.append("")
     if one_lines:
         L += ["## Also new (not read)", ""]
@@ -309,14 +302,6 @@ def render_stories(today, syn, results, crosses, one_lines, failures, cost, stor
             body += [f"**{it['title']}**" + (f" — {summary}" if summary else ""), ""]
             for f, v in zip(r["findings"]["items"], r["verification"]):   # model's importance order
                 body.append(_finding_md(f, v, with_quote=True))
-            if r["findings"]["could_not_determine"]:
-                body.append("- _The document doesn't say:_ " + "; ".join(r["findings"]["could_not_determine"]))
-            for c, _rule, x in cross_by_doc.get(it["url"], []):
-                if x["findings"]["describes_this_rule"] and x["findings"]["left_out"]:
-                    k = c.get("kind") or "companion"
-                    k = k if k.startswith("CHCO") else k.lower()
-                    body.append(f"- _What the rule does that the {k} doesn't mention:_")
-                    body += [f"  - {s.rstrip('.')}" for s in x["findings"]["left_out"]]
             body.append("")
         if body:
             L += ["", f"<details><summary>All findings ({total}) and quotes</summary>", ""] + body + ["</details>"]

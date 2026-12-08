@@ -23,9 +23,9 @@ def fake(monkeypatch, bad_words=("WRONG",), fixed="right"):
     monkeypatch.setattr(claims, "rewrite", rewrite)
 
 
-def results(*headlines, summary="s", silent=()):
+def results(*headlines, summary="s"):
     return {URL: {"findings": {"items": [{"headline": h, "what_changes": "d", "quote": "q", "page": 1} for h in headlines],
-                               "plain_summary": summary, "could_not_determine": list(silent)},
+                               "plain_summary": summary, "could_not_determine": []},
                   "verification": [{"status": "ok"}] * len(headlines)}}
 
 
@@ -46,11 +46,11 @@ def test_still_unsupported_after_rewrite_is_removed_and_counted(monkeypatch):
     assert len(res[URL]["verification"]) == 1 and len(left[0]["findings"]) == 1
 
 
-def test_doesnt_say_lines_are_removed_not_rewritten(monkeypatch):
-    fake(monkeypatch)
-    res = results("fine", silent=["a cost", "WRONG thing"])
+def test_unsupported_summary_that_stays_wrong_is_not_printed(monkeypatch):
+    fake(monkeypatch, fixed="WRONG")
+    res = results("fine", summary="WRONG")
     claims.check_documents(None, res, [], TEXTS, ITEMS, [])
-    assert res[URL]["findings"]["could_not_determine"] == ["a cost"]
+    assert res[URL]["findings"]["plain_summary"] == ""
 
 
 def test_story_that_stays_wrong_falls_back_to_the_title(monkeypatch):
