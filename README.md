@@ -38,3 +38,7 @@ ANTHROPIC_API_KEY=... .venv/bin/python src/weekly.py --dry-run   # token count a
 ## License
 
 MIT (see `LICENSE`). Quoted source material comes from U.S. government publications.
+
+## Email
+
+The week's headlines and document links also go to the "OPM what's what" topic of [Federal Data Stories](https://data-stories.abigailhaddad.com/) (`src/newsletter.py`, words in `config/newsletter.yaml`).

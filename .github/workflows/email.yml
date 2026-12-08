@@ -1,0 +1,93 @@
+name: Weekly OPM what's what email
+
+# Emails the week's digest to the "OPM what's what" topic of the Federal Data Stories newsletter (src/newsletter.py,
+# via topic-mail): headlines and document links, no model calls. Runs after a SCHEDULED weekly run that succeeded and
+# sends only when the repository variable SEND_ENABLED is "true". Separate from the weekly and site workflows so a
+# held or failed email never stops the website. By hand: pick a digest date; the default mode sends nothing.
+# A send is held (draft saved, exit 3) when the digest run had problems.
+
+on:
+  workflow_run:
+    workflows: ["Weekly OPM what's what"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      week:
+        description: "Digest date YYYY-MM-DD"
+        required: true
+      mode:
+        description: "dry-run builds the email only; draft saves a Buttondown draft; send emails subscribers"
+        type: choice
+        options: [dry-run, draft, send]
+        default: dry-run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: email
+  cancel-in-progress: false
+
+jobs:
+  email:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'schedule')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest -q tests
+
+      - name: Which digest
+        id: digest
+        env:
+          INPUT_WEEK: ${{ inputs.week }}
+          RUN_STARTED: ${{ github.event.workflow_run.created_at }}
+        run: |
+          week="${INPUT_WEEK:-${RUN_STARTED%%T*}}"
+          [[ "$week" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "bad date: $week"; exit 1; }
+          if [ ! -f "digests/$week.md" ]; then
+            if [ -n "$INPUT_WEEK" ]; then echo "no digests/$week.md"; exit 1; fi
+            echo "No digest for $week; nothing to email."; exit 0
+          fi
+          echo "week=$week" >> "$GITHUB_OUTPUT"
+
+      - name: Newsletter email
+        if: ${{ steps.digest.outputs.week }}
+        uses: abigailhaddad/topic-mail/.github/actions/send-mode@15335284bae4b61bf3212f8d4fb349de39259eed
+        env:
+          WEEK: ${{ steps.digest.outputs.week }}
+        with:
+          run: python src/newsletter.py "$WEEK" "$@" --out out
+          mode: ${{ inputs.mode }}
+          send-enabled: ${{ vars.SEND_ENABLED }}
+          default-mode: dry-run
+
+      - name: Keep the email
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: email-${{ github.run_id }}
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 90
+
+  notify:
+    needs: email
+    if: always() && needs.email.result != 'skipped'
+    uses: abigailhaddad/topic-mail/.github/workflows/notify.yml@15335284bae4b61bf3212f8d4fb349de39259eed
+    permissions:
+      issues: write
+    with:
+      result: ${{ needs.email.result }}
+      title: Weekly OPM what's what email failed
+      mode: ${{ inputs.mode || '' }}

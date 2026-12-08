@@ -1,0 +1,13 @@
+# Every reader-facing word of the "OPM what's what" email (Federal Data Stories newsletter), apart from the footer
+# line, which is topic-mail's. Headlines and document titles come from the week's digest.
+topic: "OPM what's what"        # the Buttondown tag, exactly
+site: https://opm-whats-what.abigailhaddad.com/
+repo: https://github.com/abigailhaddad/opm-whats-what
+how: https://github.com/abigailhaddad/opm-whats-what#readme
+text:
+  subject: "OPM what's what: {headline}"
+  top: "## Top item"
+  rest: "## Also this week"
+  also: "## Also new"
+  full: "[What each document says, in its own words]({url})"
+  example_prefix: "[Example] "
