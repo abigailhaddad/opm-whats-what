@@ -13,7 +13,10 @@ Steps
      exceeds --cap. The digest still goes out, listing everything as unread.
   5. One Message Batch (50% price): a read per document + a cross-check per pair,
      on READ_MODEL. The grouping into stories is one small call on SYNTH_MODEL.
-  6. Verify every quote against its document and page.
+  6. Verify every quote against its document and page, twice (confirm.py): a failed one
+     is retried once, then left out and counted in the digest.
+     Then a second model checks every printed sentence against the document (claims.py):
+     rewritten once, then removed. Story headlines and takeaways are checked after grouping.
   7. Write digests/<date>.md; mark items digested. <date> is today (UTC on the
      runner) or $DIGEST_DATE, which the workflow sets once per run.
 
@@ -38,6 +41,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from anthropic.types.message_create_params import MessageCreateParamsNonStreaming  # noqa: E402
 from anthropic.types.messages.batch_create_params import Request  # noqa: E402
 
+from claims import check_documents, check_stories  # noqa: E402
+from confirm import Held, confirm, note  # noqa: E402
 from fetch_text import document_text, own_summary  # noqa: E402
 from synthesize import synthesize  # noqa: E402
 from read import (PRICES, CrossCheck, build_crosscheck_request, build_request,  # noqa: E402
@@ -118,12 +123,14 @@ def poll(client, batch_id: str, max_hours: float = 5.0):
 
 
 def render(today: str, reads: list[dict], one_lines: list[dict], results: dict, crosses: list,
-           failures: list[str], cost: float, store: dict, capped: str | None) -> str:
+           failures: list[str], cost: float, store: dict, capped: str | None, left_out=()) -> str:
     L = [f"# OPM what's what — {today}", ""]
     n_find = sum(len(r["findings"]["items"]) for r in results.values())
     L.append(f"{len(reads)} documents read in full, {len(one_lines)} listed in one line. "
              f"{n_find} findings, ranked by what each document's own summary leaves out. "
              f"Every quote is checked against the document; a ⚠️ marks one that didn't check out.")
+    if note(left_out):
+        L += ["", note(left_out)]
     if capped:
         L += ["", f"**Not read this week:** {capped}"]
     # This week in brief: per document (longest first), its first two findings that
@@ -208,7 +215,8 @@ def render(today: str, reads: list[dict], one_lines: list[dict], results: dict, 
 
 
 MODELS_LINE = (f"Reading: {READ_MODEL} (batch, effort {READ_EFFORT}); "
-               f"grouping into stories: {SYNTH_MODEL} (effort {SYNTH_EFFORT}).")
+               f"grouping into stories: {SYNTH_MODEL} (effort {SYNTH_EFFORT}); "
+               f"sentences checked against the documents by {SYNTH_MODEL}.")
 
 
 def render_not_new(old: list[tuple[dict, str]]) -> str:
@@ -258,7 +266,7 @@ def _finding_md(f: dict, v: dict, with_quote: bool) -> str:
     return s
 
 
-def render_stories(today, syn, results, crosses, one_lines, failures, cost, store, capped) -> str:
+def render_stories(today, syn, results, crosses, one_lines, failures, cost, store, capped, left_out=()) -> str:
     docs, fmap = syn["docs"], syn["fmap"]
     n_docs = len(docs)
     if not docs and not one_lines and not failures and not capped:
@@ -268,6 +276,8 @@ def render_stories(today, syn, results, crosses, one_lines, failures, cost, stor
     L.append(f"{n_docs} new document{'s' if n_docs != 1 else ''} this week.")
     if any(v["status"] != "ok" for r in results.values() for v in r["verification"]):
         L.append("⚠️ means a quote didn't match the document.")
+    if note(left_out):
+        L += ["", note(left_out)]
     if capped:
         L += ["", f"**Not read this week:** {capped}"]
     cross_by_doc = {}
@@ -295,7 +305,8 @@ def render_stories(today, syn, results, crosses, one_lines, failures, cost, stor
             if not r:
                 continue
             total += len(r["findings"]["items"])
-            body += [f"**{it['title']}** — {r['findings']['plain_summary']}", ""]
+            summary = r["findings"]["plain_summary"]
+            body += [f"**{it['title']}**" + (f" — {summary}" if summary else ""), ""]
             for f, v in zip(r["findings"]["items"], r["verification"]):   # model's importance order
                 body.append(_finding_md(f, v, with_quote=True))
             if r["findings"]["could_not_determine"]:
@@ -408,7 +419,7 @@ def main() -> int:
         syn = synthesis(raw, reads, crosses)
         Path(args.from_json).write_text(json.dumps(raw, indent=1, ensure_ascii=False))
         md = render_stories(today, syn, raw["results"], crosses, one_lines, raw["failures"],
-                            raw["cost_usd"] + raw["synthesis"]["cost_usd"], store, None)
+                            raw["cost_usd"] + raw["synthesis"]["cost_usd"], store, None, raw.get("left_out", []))
         Path(args.from_json).with_suffix(".md").write_text(md, encoding="utf-8")
         print("re-rendered", args.from_json)
         return 0
@@ -472,15 +483,35 @@ def main() -> int:
         failures.append(f"{len(unread)} item(s) were not read and stay new; the next run will try them again.")
     raw = {"results": results, "crosses": [(c["url"], r["url"], x) for c, r, x in crosses],
            "failures": failures, "cost_usd": round(cost, 4)}
+    out.with_suffix(".json").write_text(json.dumps(raw, indent=1, ensure_ascii=False))   # paid reads are on disk first
+    by_url = {**{v["url"]: v for v in store.values()}, **{it["url"]: it for it in reads}}
+    try:
+        left_out, retry_cost = confirm(client, READ_MODEL, READ_EFFORT, results, crosses, texts, by_url)
+        claim_log, claim_cost = check_documents(client, results, crosses, texts, by_url, left_out)
+    except Held as e:   # nothing is published or marked read; the next run reads the same items again
+        print(f"HELD: {e}", file=sys.stderr)
+        return HELD_EXIT
+    cost += retry_cost + claim_cost
+    raw.update(left_out=left_out, claim_flags=claim_log, cost_usd=round(cost, 4),
+               crosses=[(c["url"], r["url"], x) for c, r, x in crosses])
+    if note(left_out):
+        print(note(left_out))
     out.with_suffix(".json").write_text(json.dumps(raw, indent=1, ensure_ascii=False))   # paid results are on disk before grouping
     try:
         syn = synthesis(raw, reads, crosses)
+        story_log, story_cost = check_stories(client, syn["stories"], syn["docs"], texts)
+        raw["claim_flags"] += story_log
+        raw["synthesis"]["stories"] = syn["stories"]
+        raw["synthesis"]["cost_usd"] = round(raw["synthesis"]["cost_usd"] + story_cost, 4)
         md = render_stories(today, syn, results, crosses, one_lines, failures,
-                            cost + raw["synthesis"]["cost_usd"], store, capped)
+                            cost + raw["synthesis"]["cost_usd"], store, capped, left_out)
+    except Held as e:
+        print(f"HELD: {e}", file=sys.stderr)
+        return HELD_EXIT
     except Exception as e:   # the reading is paid for: still publish it, as the plain list
         failures.append(f"The grouping step failed ({type(e).__name__}: {e}); this is the plain list instead.")
         raw["failures"] = failures
-        md = render(today, reads, one_lines, results, crosses, failures, cost, store, capped)
+        md = render(today, reads, one_lines, results, crosses, failures, cost, store, capped, left_out)
     out.write_text(md + render_not_new(old), encoding="utf-8")
     out.with_suffix(".json").write_text(json.dumps(raw, indent=1, ensure_ascii=False))
     unread_urls = {it["url"] for it in unread}

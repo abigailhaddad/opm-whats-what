@@ -102,6 +102,7 @@ Prefer concrete specifics: who is affected and how, rights or protections added 
 
 For each finding, write headline and what_changes the way a reporter would, not an internal analyst memo:
 - Name the actor doing the thing ("OPM," "two commenters," "the Board of Actuaries"), not a passive or actor-less phrase like "despite withdrawal demands." A reader should never have to open the document to learn whether an objection came from Congress, a union, an agency, or two anonymous public commenters.
+- Keep the force of the wording. "May" is permission, not a requirement: never write "must", "requires", "only" or "drops" unless the text says that about that exact thing. A passage that says someone may use one route does not make it the only route.
 - State scale and weight accurately. If 2 of 4 comments made a request, say "2 of 4 commenters," not "commenters" or "widespread opposition." If a change is narrow or procedural, don't phrase it as sweeping.
 - headline: a plain declarative sentence, not a label.
 - what_changes: 1-3 sentences of plain fact, no internal shorthand (no "summary is vague"-style notes; if the summary misstates or omits something, say so in ordinary prose as part of the fact, e.g. "OPM's own FAQ gives a different deadline than the memo itself").

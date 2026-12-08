@@ -31,6 +31,16 @@ def _get(url: str) -> requests.Response:
     return r
 
 
+def decode_emails(soup: BeautifulSoup) -> BeautifulSoup:
+    """Cloudflare masks addresses as "[email protected]" (FederalRegister.gov's text files do); put them back.
+    data-cfemail is hex: the first byte is an XOR key for the rest."""
+    for tag in soup.select("[data-cfemail]"):
+        b = bytes.fromhex(tag["data-cfemail"])
+        tag.replace_with(bytes(c ^ b[0] for c in b[1:]).decode("utf-8"))
+    soup.smooth()
+    return soup
+
+
 def _pdf_text(content: bytes) -> str:
     from pypdf import PdfReader
     logging.getLogger("pypdf").setLevel(logging.ERROR)
@@ -47,14 +57,14 @@ def document_text(item: dict) -> str:
     if item["source"] == "fr":
         text = _get(item["raw_text_url"]).text
         if text.lstrip().lower().startswith("<html"):   # raw text comes wrapped in <html><pre>
-            soup = BeautifulSoup(text, "html.parser")
+            soup = decode_emails(BeautifulSoup(text, "html.parser"))
             text = (soup.find("pre") or soup).get_text()
     else:
         r = _get(item["url"])
         if item["url"].lower().endswith(".pdf") or "pdf" in r.headers.get("content-type", ""):
             text = _pdf_text(r.content)
         else:
-            soup = BeautifulSoup(r.text, "html.parser")
+            soup = decode_emails(BeautifulSoup(r.text, "html.parser"))
             main = soup.find("main") or soup
             for tag in main(["script", "style", "nav"]):
                 tag.decompose()
