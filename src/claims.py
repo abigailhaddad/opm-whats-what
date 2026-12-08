@@ -14,6 +14,7 @@ A checker or rewrite call that breaks, or gives no verdict for something, stops 
 from __future__ import annotations
 
 import json
+import re
 
 from pydantic import BaseModel
 
@@ -90,6 +91,19 @@ Keep the id. text is the main sentence or headline; detail is the longer part (e
 {documents}"""
 
 
+# Remarks about what a document leaves out, caught in code as well because the model checker let one through
+# (2026-12-07: "The release ... gives no number of positions, pay, or application deadline").
+OMISSION = re.compile(
+    r"\b(release|memo|memorandum|document|summary|preamble|rule|text|notice|handbook|guidance|lead-in)\b[^.]{0,200}?"
+    r"\b(gives? no|does not (say|mention|describe|state|name|specify|explain|give)|"
+    r"doesn't (say|mention|describe|state|name|specify|explain|give)|says nothing|is silent|omits|leaves out)\b", re.I)
+
+
+def omission_remarks(entries: list[dict]) -> dict[str, str]:
+    return {e["id"]: "It remarks on what a document does not say; delete that remark."
+            for e in entries if OMISSION.search(e["text"] + ". " + e["detail"])}
+
+
 def _call(client, model: str, effort: str, prompt: str, schema: dict, parsed) -> tuple[dict, float]:
     with client.messages.stream(
         model=model, max_tokens=32000,
@@ -129,6 +143,7 @@ def check_entries(client, entries: list[dict], docs, no_rewrite=()) -> tuple[dic
     entries: [{"id", "text", "detail"}]. -> ({id: new entry, or None to remove}, [log of every flag], cost)."""
     try:
         bad, cost = judge(client, entries, docs)
+        bad = {**bad, **omission_remarks(entries)}
         changes = {i: None for i in bad}
         log = [{**e, "problem": bad[e["id"]]} for e in entries if e["id"] in bad]
         retry = [x for x in log if x["id"] not in no_rewrite]
@@ -139,6 +154,7 @@ def check_entries(client, entries: list[dict], docs, no_rewrite=()) -> tuple[dic
                      for x in retry if x["id"] in new and new[x["id"]]["text"].strip()]
             if again:
                 still, c = judge(client, again, docs)
+                still = {**still, **omission_remarks(again)}
                 cost += c
                 for e in again:
                     entry = next(x for x in log if x["id"] == e["id"])
