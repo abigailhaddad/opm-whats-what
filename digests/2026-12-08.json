@@ -1,0 +1,584 @@
+{
+ "results": {
+  "https://www.opm.gov/chcoc/latest-memos/opm-chco-memo-reminder-submission-of-agency-annual-delegated-examining-audit-reports-and-list-of-active-delegated-examining-units-12-7-2026.pdf": {
+   "findings": {
+    "plain_summary": "OPM's December 7, 2026 memo reminds agencies that annual delegated examining audit reports must be submitted to OPM, with overdue FY24 and FY25 reports due January 29, 2027 and the FY26 report due September 30, 2027. It also tells agencies how to document audits that were not completed and asks for a one-time list of active DE units by January 29, 2027.",
+    "items": [
+     {
+      "headline": "OPM sets January 29, 2027 as the deadline for overdue FY24 and FY25 DE audit reports and September 30, 2027 for the FY26 report.",
+      "what_changes": "Agencies must send any FY24 and FY25 delegated examining audit reports that were due March 27, 2026 and not yet submitted to their OPM Lead Evaluator by January 29, 2027, copying the DE.Recertification mailbox. The FY26 report is due by September 30, 2027, and OPM says submitting a report by each fiscal year's end is an ongoing requirement.",
+      "summary_status": "vague",
+      "speaker": "OPM",
+      "quote": "any DE audit reports covering FY24 and FY25 DE activities that were due March 27, 2026, and have not yet been submitted, by January 29, 2027; and • the DE audit report covering FY26 DE activities, by September 30, 2027 (the end of FY27).",
+      "page": 1,
+      "section": "Submission of DE audit reports"
+     },
+     {
+      "headline": "OPM requires a CHCO-signed memo with a completion plan from agencies that did not complete required DE audits.",
+      "what_changes": "If an agency cannot provide a required report because audits were not done, the CHCO must sign a memorandum describing the circumstances and including a plan to complete the audits. The plan may use partnering with another agency or Shared Service Provider, requesting an extension to complete the audit with the FY27 audit, or, as a last resort when the first two are not feasible, requesting OPM assistance through the Lead Evaluator. The agency should copy someone one level above the CHCO.",
+      "summary_status": "vague",
+      "speaker": "OPM",
+      "quote": "The memorandum must describe the circumstances \nand include a plan to complete the required audits. The plan may use one or more of the \nfollowing options: (1) partnering with another agency or Shared Service Provider; (2) requesting \nan extension to complete the audit(s) with the FY27 annual DE audit; or (3) as a last resort, only \nif options (1) and (2) are not feasible, contacting your OPM Lead Evaluator to request OPM \nassistance in carrying out the audit.",
+      "page": 2,
+      "section": "Audits not completed"
+     },
+     {
+      "headline": "OPM asks every agency for a one-time list of active DE units, with names and ID numbers, by January 29, 2027.",
+      "what_changes": "Agencies are asked to email OPM a current list of all active delegated examining units including each unit's name and ID number. OPM states this is a one-time request, not an ongoing reporting requirement.",
+      "summary_status": "in",
+      "speaker": "OPM",
+      "quote": "OPM requests that each agency send a current list of all active DE units, including \neach unit’s name and ID number, to DE.Recertification@opm.gov by January 29, 2027. This is a \none-time request and is not an ongoing reporting requirement.",
+      "page": 2,
+      "section": "List of active DE units"
+     },
+     {
+      "headline": "OPM restates that agencies must audit DE activities annually using independent, trained and certified auditors and keep discrepancy records for three years.",
+      "what_changes": "Under the Interagency Delegated Examining Agreement, each agency must conduct annual audits using staff not associated with the DE activities and certify completion to OPM. Auditors must have completed OPM DE training and maintain active certification, and agencies must keep a list of discrepancies and corrective actions for three years after the audit.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Under its Interagency Delegated Examining Agreement with OPM, each agency must conduct \nannual audits of DE activities using staff who are not associated with those activities and certify \ncompletion of each audit to OPM. Auditors must have completed OPM DE training and maintain \nactive certification.",
+      "page": 1,
+      "section": "Background: audit requirements"
+     }
+    ],
+    "could_not_determine": []
+   },
+   "model": "claude-sonnet-5-5",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 3458,
+    "output_tokens": 1365
+   },
+   "cost_usd": 0.0103,
+   "verification": [
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    }
+   ]
+  },
+  "https://www.federalregister.gov/documents/2026/12/03/2026-24452/freedom-of-information-act-submission-update": {
+   "findings": {
+    "plain_summary": "OPM's interim final rule, effective January 4, 2027, rewrites 5 CFR 294.107 and 294.108 so FOIA requests go through the National FOIA Portal, OPM's online FOIA portal, or email to FOIA@opm.gov instead of by mail. It also adds email-request marking, receipt-date, expedited-processing and 90-day appeal provisions tied to the amended FOIA statute, and was issued without prior notice and comment.",
+    "items": [
+     {
+      "headline": "OPM's rule says FOIA requests must be submitted through the National FOIA Portal, OPM's FOIA portal, or email.",
+      "what_changes": "The revised 5 CFR 294.107(a) lists three submission routes for OPM records requests, and the preamble says they replace outdated physical mailing instructions and office addresses. Section 294.108(a) says all requests must be submitted as directed in 294.107(a).",
+      "summary_status": "vague",
+      "speaker": "OPM",
+      "quote": "All Freedom of Information Act (FOIA) requests for Office of Personnel Management (OPM) records must be submitted through the National FOIA Portal at https://www.foia.gov/, through OPM's online FOIA portal at https://foia.opm.gov/, or by email to FOIA@opm.gov.",
+      "page": 77767,
+      "section": "Sec. 294.107(a) Where to submit requests"
+     },
+     {
+      "headline": "OPM issued the rule without prior notice and comment, effective January 4, 2027, with comments due February 1, 2027.",
+      "what_changes": "OPM cites the 5 U.S.C. 553(b)(A) exemption for rules of agency organization, procedure, or practice as its basis for skipping prior notice and comment. The rule takes effect January 4, 2027, and comments received by February 1, 2027 are assured consideration.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "OPM is issuing this IFR under the exemption for rules of ``agency organization, procedure, or practice'' in 5 U.S.C. 553(b)(A), which independently permits issuance without prior notice and comment.",
+      "page": 77767,
+      "section": "Supplementary Information / Background"
+     },
+     {
+      "headline": "OPM will not treat a FOIA request as received until the OPM organization responsible for the records has it.",
+      "what_changes": "New section 294.107(b) sets this receipt rule for purposes of the statutory time limits. Section 294.108(f) separately says the 20-working-day response period starts on the date OPM first receives the request through one of the designated submission routes.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "For purposes of applying the time limits in 5 U.S.C. 552, OPM will not consider a FOIA request to be \"received\" as provided for in Sec. 294.108(f) until the record has been received by the OPM organization that has responsibility for the records sought.",
+      "page": 77768,
+      "section": "Sec. 294.107(b) When a request is considered received"
+     },
+     {
+      "headline": "OPM says requests sent by email must carry \"FOIA Request\" in the subject line.",
+      "what_changes": "Requests filed through the National FOIA Portal or OPM's portal are automatically identified as FOIA requests. Email requests must be marked in the subject line.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "A request submitted by email must include ``FOIA Request'' in the subject line.",
+      "page": 77768,
+      "section": "Sec. 294.108(b) Proper marking"
+     },
+     {
+      "headline": "OPM sets email as the appeal route and a 90-calendar-day deadline for appealing adverse FOIA determinations.",
+      "what_changes": "Under 294.108(f), an appellant may appeal an adverse determination by email to FOIA@opm.gov. The appeal must be submitted within 90 calendar days of the date of the adverse determination.",
+      "summary_status": "vague",
+      "speaker": "OPM",
+      "quote": "An appellant may submit an appeal of an adverse determination by email to FOIA@opm.gov. An appeal must be submitted within 90 calendar days of the date of the adverse determination.",
+      "page": 77768,
+      "section": "Sec. 294.108(f) Responses within 20 working days"
+     },
+     {
+      "headline": "OPM commits to an expedited-processing decision within 10 calendar days for requesters who show compelling need.",
+      "what_changes": "Requesters may be entitled to expedited processing on a certified showing of compelling need as defined in 5 U.S.C. 552(a)(6)(E)(v). OPM will notify the requester of its determination, and the basis for it, within 10 calendar days after the date of the request.",
+      "summary_status": "vague",
+      "speaker": "OPM",
+      "quote": "OPM will determine whether to provide expedited processing and will notify the requester of its determination within 10 calendar days after the date of the request.",
+      "page": 77768,
+      "section": "Sec. 294.108(f) Responses within 20 working days"
+     },
+     {
+      "headline": "OPM's rule sets a 20-working-day response clock that can be extended by up to 10 working days in unusual circumstances.",
+      "what_changes": "OPM will decide within 20 working days whether to comply with a request, counted from first receipt through a designated submission route. For unusual circumstances defined in 5 U.S.C. 552(a)(6)(B), OPM may extend by written notice, generally by no more than 10 working days.",
+      "summary_status": "vague",
+      "speaker": "OPM",
+      "quote": "The 20-working-day period commences on the date the request is first received by OPM through a submission model designated in Sec.  294.107(a).",
+      "page": 77768,
+      "section": "Sec. 294.108(f) Responses within 20 working days"
+     },
+     {
+      "headline": "OPM states it is not required to create new records and may refer requests for other agencies' records.",
+      "what_changes": "If requested information does not exist in the form requested, OPM will tell the requester. OPM may refer requests for records that originated in another agency to that agency and will ordinarily notify the requester.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "OPM is not required to create new records to respond to a FOIA request. If the requested information does not exist in the form requested, OPM will inform the requester.",
+      "page": 77768,
+      "section": "Sec. 294.107(c)-(d)"
+     },
+     {
+      "headline": "OPM limits disclosure of some sensitive medical records to a designated licensed physician.",
+      "what_changes": "Section 294.108(d) lets OPM or another agency release an applicant's, employee's or annuitant's medical records to the subject or a designated representative. Where the records contain information a prudent physician would hesitate to give the individual, OPM may disclose them only to a licensed physician the individual or representative designates in writing.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Under such circumstances, OPM may disclose the records, including the exact nature and probable outcome of the condition, only to a licensed physician designated in writing for that purpose by the individual or his or her designated representative.",
+      "page": 77768,
+      "section": "Sec. 294.108(d) Medical records"
+     }
+    ],
+    "could_not_determine": []
+   },
+   "model": "claude-sonnet-5-5",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 5892,
+    "output_tokens": 3524
+   },
+   "cost_usd": 0.0235,
+   "verification": [
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    }
+   ]
+  },
+  "https://www.opm.gov/chcoc/latest-memos/training-prioritization-guidance/": {
+   "findings": {
+    "plain_summary": "OPM issued guidance to Chief Human Capital Officers offering agencies an example method for ranking training requests: a threshold check for legally mandated training, then a weighted 1–5 scoring of seven criteria converted to a 0–100 score and four funding tiers. The weights, scale, and tiers are illustrative, and agencies keep discretion to set their own criteria.",
+    "items": [
+     {
+      "headline": "OPM's example scoring model sorts discretionary training requests into four tiers, with requests scoring below 40 labeled 'do not fund this cycle'",
+      "what_changes": "OPM's example converts a weighted 1–5 score into a 0–100 priority score. Tiers run from Tier 1 (80–100, fund) through Tier 2 (60–79, fund if resources allow) and Tier 3 (40–59, defer or monitor) to Tier 4 (below 40, do not fund this cycle). Agencies may sort by score or group requests into tiers.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Agencies may sort competing requests by this score, or group them into tiers, such as: Priority Score (0-100) Tier Recommended Action 80 -100 Tier 1 -High Priority Fund 60 -79 Tier 2 -Moderate Priority Fund if resources allow 40 -59 Tier 3 -Low Priority Defer or monitor Below 40 Tier 4 -Not Recommended Do not fund this cycle Scoring Example: Apply the Legal or Agency Mandate Gate Before scoring, check whether the training is required by law, regulation, executive order or other binding authority.",
+      "page": 6,
+      "section": "Calculating a Priority Score"
+     }
+    ],
+    "could_not_determine": []
+   },
+   "model": "claude-sonnet-5-5",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 7715,
+    "output_tokens": 406
+   },
+   "cost_usd": 0.0097,
+   "verification": [
+    {
+     "status": "ok"
+    }
+   ]
+  },
+  "https://www.opm.gov/news/news-releases/tech-force-seeks-elite-engineers-for-dow-s-war-force-1/": {
+   "findings": {
+    "plain_summary": "OPM announced that its US Tech Force is helping the Department of War recruit engineers and scientists for a newly created group, the HAWK-Dev Group. The release describes the group's reporting line and mission and points readers to links to apply, but gives no application deadline, number of positions or pay details.",
+    "items": [
+     {
+      "headline": "OPM says Tech Force is helping the Department of War recruit engineers and scientists for the new HAWK-Dev Group.",
+      "what_changes": "OPM announced that Tech Force is supporting a Department of War effort to recruit engineers and scientists for the newly established Hybrid Advanced Weapons and Kill-Chains Development Group. The release links to the position and application but states no number of openings or deadline.",
+      "summary_status": "in",
+      "speaker": "OPM",
+      "quote": "The US Office of Personnel Management (OPM) announced today that the US Tech Force (Tech Force) is supporting the Department of War’s (DoW) effort to recruit exceptional engineers and scientists for its newly established Hybrid Advanced Weapons and Kill-Chains Development Group (HAWK-Dev Group).",
+      "page": 1,
+      "section": "News release body"
+     },
+     {
+      "headline": "The HAWK-Dev Group will sit in the Office of the Under Secretary of War for Research and Engineering and report to the Chief Engineer of the Mission Engineering Integration Activity.",
+      "what_changes": "The release says the effort comes out of the Office of the Assistant Secretary of War for Mission Capabilities. It describes the group as a highly autonomous mission engineering innovation cell.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "This effort comes out of the Office of the Assistant Secretary of War for Mission Capabilities within the Office of the Under Secretary for Research and Engineering, and the HAWK-Dev Group will report to the Chief Engineer for the Mission Engineering Integration Activity (MEIA).",
+      "page": 1,
+      "section": "News release body"
+     },
+     {
+      "headline": "OPM's release says the HAWK-Dev Group's mandate is to build long-range kill chain solutions and close the sensor-to-shooter loop.",
+      "what_changes": "The release states the group will rapidly architect resilient, long-range kill chain solutions in a modeling environment. It also says the group will serve as a direct link between technologists and Research and Engineering senior leadership to recommend technology investments.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "The group’s unyielding mandate is to rapidly architect resilient, long-range kill chain solutions in a fully-informed modeling environment—leveraging first-principles advantage to close the sensor-to-shooter loop at unprecedented speed and precision.",
+      "page": 1,
+      "section": "News release body"
+     }
+    ],
+    "could_not_determine": []
+   },
+   "model": "claude-sonnet-5-5",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 2903,
+    "output_tokens": 1533
+   },
+   "cost_usd": 0.0106,
+   "verification": [
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    }
+   ]
+  },
+  "https://www.opm.gov/chcoc/latest-memos/elimination-of-time-in-grade-requirements-for-general-schedule-promotions.pdf": {
+   "findings": {
+    "plain_summary": "OPM Director Scott Kupor's December 1, 2026 memo announces a final rule, effective January 17, 2027, that eliminates the 52-week time-in-grade requirement for competitive service GS employees at grade 5 and above. Agencies must still apply qualification standards and merit promotion rules, should update their merit promotion plans, career ladder policies and training agreements, and no longer need OPM approval for training agreements with consecutive accelerated promotions.",
+    "items": [
+     {
+      "headline": "OPM ends the OPM-approval requirement for training agreements providing consecutive accelerated promotions.",
+      "what_changes": "The memo states that agencies no longer need OPM approval of training agreements that provide for consecutive accelerated promotions. Agencies are also told to review and update their training agreements as needed to remove time-in-grade requirements.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Additionally, agencies no longer \nneed OPM approval of training agreements that provide for consecutive accelerated promotions.",
+      "page": 1,
+      "section": "Agency implementation"
+     },
+     {
+      "headline": "OPM eliminates the 52-week time-in-grade rule for GS employees at grade 5 and above, effective January 17, 2027.",
+      "what_changes": "The final rule, published October 19, 2026, removes the restriction that required competitive service GS employees at grade 5 and above to serve 52 weeks in grade before promotion to the next grade level. It takes effect January 17, 2027.",
+      "summary_status": "in",
+      "speaker": "OPM",
+      "quote": "The rule removes the TIG restriction, \nwhich required competitive service General Schedule (GS) employees at grade 5 and above to serve 52 \nweeks in grade before becoming eligible for promotion to the next grade level.",
+      "page": 1,
+      "section": "Final rule announcement"
+     },
+     {
+      "headline": "OPM tells agencies to review and update merit promotion plans, career ladder policies and training agreements to remove time-in-grade requirements.",
+      "what_changes": "The memo directs agencies to review these documents and update them as needed. OPM attached FAQs for agencies and employees and says it will provide additional implementation materials before the effective date.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Agencies should review their merit promotion plans, career ladder policies, and training \nagreements, and update them as needed to remove TIG requirements.",
+      "page": 1,
+      "section": "Agency implementation"
+     },
+     {
+      "headline": "Agencies keep flexibility to set job-related requirements for career ladder promotions, and must still follow 5 U.S.C. chapter 33 and 5 CFR part 335.",
+      "what_changes": "Employees must meet OPM qualification standards and any additional job-related requirements, such as a level of performance, competencies and availability of funds. Advancement still requires work classified at the higher grade and needed by the organization.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Agencies retain flexibility to establish job-related requirements for career ladder promotions, \nsuch as a required level of performance, demonstrated competencies, and availability of funds.",
+      "page": 1,
+      "section": "Agency flexibility"
+     },
+     {
+      "headline": "The rule also makes conforming changes to 5 CFR parts 315, 316, 352, and 410 to remove time-in-grade references.",
+      "what_changes": "Beyond removing subpart F of part 300, OPM edits four other CFR parts to delete references to time-in-grade.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "The rule also makes conforming changes to 5 CFR parts 315, 316, 352, \nand 410 to remove references to TIG.",
+      "page": 1,
+      "section": "Conforming changes"
+     }
+    ],
+    "could_not_determine": []
+   },
+   "model": "claude-sonnet-5-5",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 3037,
+    "output_tokens": 1234
+   },
+   "cost_usd": 0.0092,
+   "verification": [
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    }
+   ]
+  },
+  "https://www.opm.gov/chcoc/latest-memos/release-of-the-updated-delegated-examining-operations-handbook.pdf": {
+   "findings": {
+    "plain_summary": "OPM released an updated Delegated Examining Operations Handbook that replaces the prior edition and incorporates recent executive orders, the Merit Hiring Plan, and an interim rule on shared certificates and pooled hiring. The memo lists the major changes, encourages agencies to review their procedures and systems against the new handbook, and identifies a contact for technical assistance.",
+    "items": [
+     {
+      "headline": "OPM's updated handbook adds a new chapter section on OPM-led pooled hiring actions, covering OPM-created certificates and lists",
+      "what_changes": "New Section G in Chapter 6 covers using OPM-provided lists of qualified applicants and OPM-created certificates, including pass overs, three considerations, and recordkeeping. OPM says agencies should read the shared certificate and pooled hiring sections together with its interim rule, which took effect October 15, 2026.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "New Section G in Chapter 6 on using \nOPM-provided lists of qualified applicants and OPM-created certificates, including \npass overs, three considerations, and recordkeeping.",
+      "page": 1,
+      "section": "Major updates: OPM-led pooled hiring actions"
+     },
+     {
+      "headline": "OPM revises shared-certificate procedures to allow simultaneous sharing and optional sharing of assessment scores",
+      "what_changes": "Chapter 6 procedures for sharing competitive certificates under 5 CFR 332.408 now cover simultaneous sharing and optional sharing of assessment scores. A receiving agency has discretion to consider applicants that another agency passed over or removed under the three considerations rule.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Revised procedures in Chapter 6 for sharing competitive \ncertificates under 5 CFR 332.408, including simultaneous sharing, optional sharing \nof assessment scores, and a receiving agency's discretion to consider applicants \nanother agency passed over or removed under the three considerations rule.",
+      "page": 1,
+      "section": "Major updates: Shared certificates"
+     },
+     {
+      "headline": "OPM clarifies the three considerations rule applies only under Rule of Many, not category rating",
+      "what_changes": "The handbook states that the 5 CFR 332.405 rule applies only under the Rule of Many. It also states that the three non-selections must be for the same title, series, and grade, and that removals may not exceed the number of positions remaining to be filled. A worked example of an audited certificate is included.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Clarified that the rule in 5 CFR 332.405 applies only \nunder the Rule of Many, not category rating; that the three non-selections must be\n[[Page 2]]\nfor the same title, series, and grade; and that removals may not exceed the number \nof positions remaining to be filled.",
+      "page": 1,
+      "section": "Major updates: Three considerations rule"
+     },
+     {
+      "headline": "OPM adds a new handbook section on sharing certificates for excepted service positions",
+      "what_changes": "New Section H in Chapter 6 addresses sharing certificates for excepted service positions under 5 CFR part 302, including how the process differs from the competitive service.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "New Section H in Chapter 6 on sharing certificates for excepted service positions under 5 CFR part 302, including how the process differs from the competitive service.",
+      "page": 1,
+      "section": "Major updates: Excepted service"
+     },
+     {
+      "headline": "OPM encourages agencies to review procedures, notification templates and system configurations and to designate a talent pool manager or shared certificate coordinator",
+      "what_changes": "OPM encourages agencies to check their delegated examining policies, applicant notification templates, and staffing system configurations against the handbook and to brief staff and hiring managers. It also encourages, but does not require, designating a talent pool manager or shared certificate coordinator as described in Chapter 6.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Agencies are also encouraged to designate a talent pool manager or shared \ncertificate coordinator, as described in Chapter 6.",
+      "page": 2,
+      "section": "Agency implementation"
+     }
+    ],
+    "could_not_determine": []
+   },
+   "model": "claude-sonnet-5-5",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 3423,
+    "output_tokens": 1404
+   },
+   "cost_usd": 0.0104,
+   "verification": [
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    }
+   ]
+  },
+  "https://www.opm.gov/news/news-releases/opm-finalizes-governmentwide-nondisclosure-certification/": {
+   "findings": {
+    "plain_summary": "OPM announced it finalized OF 250, a governmentwide nondisclosure certification form that agencies can use to tell employees about their existing legal duties to protect sensitive government information. The release says the form reaffirms whistleblower protections and that employees' obligations apply whether or not they sign.",
+    "items": [
+     {
+      "headline": "OPM says employees' duties to safeguard government information apply whether or not they sign the OF 250.",
+      "what_changes": "OPM states that federal employees' responsibilities to safeguard government information remain in effect regardless of whether they sign the form. The signature does not create the obligations; the form certifies that the signer has read and understands them.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Federal employees’ responsibilities to safeguard government information remain in effect regardless of whether they sign the form.",
+      "page": 1,
+      "section": "OPM Finalizes Governmentwide Nondisclosure Certification"
+     },
+     {
+      "headline": "OPM finalizes OF 250 as a standardized governmentwide form for agencies to use with employees.",
+      "what_changes": "OPM finalized the nondisclosure certification (OF 250), described as a standardized tool agencies can use to communicate employees' existing legal obligations to safeguard sensitive government information. The signer certifies having read and understood those existing obligations to protect confidential information.",
+      "summary_status": "in",
+      "speaker": "OPM",
+      "quote": "The OF 250 certifies that the signer has read and understands their existing obligations as federal employees to protect confidential information.",
+      "page": 1,
+      "section": "OPM Finalizes Governmentwide Nondisclosure Certification"
+     },
+     {
+      "headline": "OPM says the final OF 250 reaffirms legal protections for employees who lawfully report wrongdoing.",
+      "what_changes": "OPM says the final certification clarifies the scope of employees' responsibilities and reaffirms protections for those who lawfully report wrongdoing. The release gives no detail on the form's specific wording or on what changed from any earlier version.",
+      "summary_status": "vague",
+      "speaker": "OPM",
+      "quote": "The final certification clarifies the scope of federal employees’ responsibilities and reaffirms the legal protections afforded to those who lawfully report wrongdoing.",
+      "page": 1,
+      "section": "OPM Finalizes Governmentwide Nondisclosure Certification"
+     }
+    ],
+    "could_not_determine": []
+   },
+   "model": "claude-sonnet-5-5",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 2501,
+    "output_tokens": 782
+   },
+   "cost_usd": 0.0064,
+   "verification": [
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    }
+   ]
+  }
+ },
+ "crosses": [],
+ "failures": [],
+ "cost_usd": 0.0801,
+ "left_out": [],
+ "claim_flags": [],
+ "synthesis": {
+  "stories": [
+   {
+    "headline": "OPM scraps 52-week time-in-grade rule for GS promotions starting January 17, 2027",
+    "takeaway": "",
+    "doc_ids": [
+     "D1"
+    ],
+    "key_findings": [
+     "D1.F1",
+     "D1.F0",
+     "D1.F3"
+    ]
+   },
+   {
+    "headline": "OPM moves FOIA requests to portals and email only, starting January 4, 2027",
+    "takeaway": "",
+    "doc_ids": [
+     "D0"
+    ],
+    "key_findings": [
+     "D0.F0",
+     "D0.F1",
+     "D0.F4"
+    ]
+   },
+   {
+    "headline": "OPM updates its delegated examining handbook to cover pooled hiring and shared certificates",
+    "takeaway": "",
+    "doc_ids": [
+     "D3"
+    ],
+    "key_findings": [
+     "D3.F0",
+     "D3.F1",
+     "D3.F2"
+    ]
+   },
+   {
+    "headline": "OPM sets a January 29, 2027 deadline for overdue delegated examining audit reports",
+    "takeaway": "",
+    "doc_ids": [
+     "D2"
+    ],
+    "key_findings": [
+     "D2.F0",
+     "D2.F1",
+     "D2.F2"
+    ]
+   },
+   {
+    "headline": "OPM finalizes a governmentwide OF 250 nondisclosure certification for federal employees",
+    "takeaway": "",
+    "doc_ids": [
+     "D5"
+    ],
+    "key_findings": [
+     "D5.F1",
+     "D5.F0",
+     "D5.F2"
+    ]
+   },
+   {
+    "headline": "OPM offers agencies a sample scoring model for ranking training requests",
+    "takeaway": "",
+    "doc_ids": [
+     "D4"
+    ],
+    "key_findings": [
+     "D4.F0"
+    ]
+   },
+   {
+    "headline": "OPM's Tech Force helps the Department of War recruit engineers for a new weapons group",
+    "takeaway": "",
+    "doc_ids": [
+     "D6"
+    ],
+    "key_findings": [
+     "D6.F0"
+    ]
+   }
+  ],
+  "routine": [],
+  "problems": [],
+  "cost_usd": 0.1596,
+  "doc_urls": {
+   "D0": "https://www.federalregister.gov/documents/2026/12/03/2026-24452/freedom-of-information-act-submission-update",
+   "D1": "https://www.opm.gov/chcoc/latest-memos/elimination-of-time-in-grade-requirements-for-general-schedule-promotions.pdf",
+   "D2": "https://www.opm.gov/chcoc/latest-memos/opm-chco-memo-reminder-submission-of-agency-annual-delegated-examining-audit-reports-and-list-of-active-delegated-examining-units-12-7-2026.pdf",
+   "D3": "https://www.opm.gov/chcoc/latest-memos/release-of-the-updated-delegated-examining-operations-handbook.pdf",
+   "D4": "https://www.opm.gov/chcoc/latest-memos/training-prioritization-guidance/",
+   "D5": "https://www.opm.gov/news/news-releases/opm-finalizes-governmentwide-nondisclosure-certification/",
+   "D6": "https://www.opm.gov/news/news-releases/tech-force-seeks-elite-engineers-for-dow-s-war-force-1/"
+  }
+ }
+}
