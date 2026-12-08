@@ -26,6 +26,7 @@ import json
 import os
 import re
 
+from fetch_text import decode_emails
 from verify import quote_variants
 import sys
 import time
@@ -63,7 +64,7 @@ def source_pages(item: dict) -> tuple[dict[int, str], str]:
     r = get(item["url"])
     if item["url"].lower().endswith(".pdf") or "pdf" in r.headers.get("content-type", ""):
         return {i + 1: t for i, t in enumerate(pdf_pages(r.content))}, "PDF, pdfminer"
-    return {1: BeautifulSoup(r.text, "html.parser").get_text("\n")}, "HTML, whole page text"
+    return {1: decode_emails(BeautifulSoup(r.text, "html.parser")).get_text("\n")}, "HTML, whole page text"
 
 
 def loose(s: str) -> tuple[str, list[int]]:
@@ -86,8 +87,14 @@ def loose(s: str) -> tuple[str, list[int]]:
     return "".join(c for c, _ in keep), [i for _, i in keep]
 
 
+FR_FOOTER = re.compile(r"\n[ \t]*VerDate Sep<.*\Z", re.S)   # printer's slug and the vertical margin text after it
+FR_HEADER = re.compile(r"^[ \t]*Federal\s+Register\s*/\s*Vol\.[^\n]*?(?:Rules\s+and\s+Regulations|Proposed\s+Rules|Notices)[ \t]*$", re.M)
+
+
 def strip_page_number(t: str) -> str:
-    """A page's text without a bare page number line at its end or start (PDF footer or header)."""
+    """A page's text without its printed furniture: a bare page number line at its end or start, and the
+    Federal Register's footer slug and running header (2026-12-03 FOIA rule, pp. 77767-8)."""
+    t = FR_HEADER.sub("", FR_FOOTER.sub("\n", t))
     t = re.sub(r"\n[\s\x0c]*\d{1,5}[\s\x0c]*$", "\n", t)
     return re.sub(r"^[\s\x0c]*\d{1,5}[ \t]*\n", "", t)
 

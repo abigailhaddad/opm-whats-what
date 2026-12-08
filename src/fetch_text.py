@@ -31,6 +31,44 @@ def _get(url: str) -> requests.Response:
     return r
 
 
+def decode_emails(soup: BeautifulSoup) -> BeautifulSoup:
+    """Cloudflare masks addresses as "[email protected]" (FederalRegister.gov's text files do); put them back.
+    data-cfemail is hex: the first byte is an XOR key for the rest."""
+    for tag in soup.select("[data-cfemail]"):
+        b = bytes.fromhex(tag["data-cfemail"])
+        tag.replace_with(bytes(c ^ b[0] for c in b[1:]).decode("utf-8"))
+    soup.smooth()
+    return soup
+
+
+class BlockedPage(RuntimeError):
+    pass
+
+
+def is_blocked(text: str) -> bool:
+    """A bot-check page served with status 200 in place of the document (2026-12-07: FederalRegister.gov gave the
+    GitHub runner its "Request Access" CAPTCHA page, and it was read and summarized as the FOIA rule)."""
+    t = " ".join(text.split()).lower()
+    return len(t) < 6000 and (("request access" in t and ("captcha" in t or "automated" in t))
+                              or "just a moment..." in t or "verify you are a human" in t)
+
+
+def govinfo_url(url: str) -> str:
+    """The Government Publishing Office's copy of a Federal Register document: same text and [[Page N]] markers."""
+    y, m, d, num = re.search(r"/documents/(\d{4})/(\d{2})/(\d{2})/([^/]+)/", url).groups()
+    return f"https://www.govinfo.gov/content/pkg/FR-{y}-{m}-{d}/html/{num}.htm"
+
+
+def _fr_text(url: str) -> str:
+    text = _get(url).text
+    if text.lstrip().lower().startswith("<html"):   # raw text comes wrapped in <html><pre>
+        soup = decode_emails(BeautifulSoup(text, "html.parser"))
+        text = (soup.find("pre") or soup).get_text()
+    if is_blocked(text) or "[FR Doc" not in text:
+        raise BlockedPage(f"{url} did not return the document")
+    return text
+
+
 def _pdf_text(content: bytes) -> str:
     from pypdf import PdfReader
     logging.getLogger("pypdf").setLevel(logging.ERROR)
@@ -45,16 +83,16 @@ def document_text(item: dict) -> str:
     if path.exists():
         return path.read_text(encoding="utf-8")
     if item["source"] == "fr":
-        text = _get(item["raw_text_url"]).text
-        if text.lstrip().lower().startswith("<html"):   # raw text comes wrapped in <html><pre>
-            soup = BeautifulSoup(text, "html.parser")
-            text = (soup.find("pre") or soup).get_text()
+        try:
+            text = _fr_text(item["raw_text_url"])
+        except (BlockedPage, requests.RequestException):
+            text = _fr_text(govinfo_url(item["url"]))   # if this fails too, the item is listed as not read
     else:
         r = _get(item["url"])
         if item["url"].lower().endswith(".pdf") or "pdf" in r.headers.get("content-type", ""):
             text = _pdf_text(r.content)
         else:
-            soup = BeautifulSoup(r.text, "html.parser")
+            soup = decode_emails(BeautifulSoup(r.text, "html.parser"))
             main = soup.find("main") or soup
             for tag in main(["script", "style", "nav"]):
                 tag.decompose()
@@ -63,6 +101,8 @@ def document_text(item: dict) -> str:
             if h1 and h1.get_text(strip=True) in body:   # drop breadcrumb / skip-link boilerplate
                 body = body[body.find(h1.get_text(strip=True)):]
             text = "[[Page 1]]\n" + body
+    if is_blocked(text):
+        raise BlockedPage(f"{item['url']} returned a bot-check page, not the document")
     text = text.replace("\x00", "")  # FR raw text contains NUL bytes
     if item["source"] == "fr" and "[[Page " not in text:
         # one-page FR documents come without a page marker; add the FR start page

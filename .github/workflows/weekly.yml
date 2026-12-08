@@ -18,6 +18,10 @@ on:
         description: "Only check that the API key works (no collecting, reading, or cost)"
         type: boolean
         default: false
+      hold:
+        description: "Build and audit the digest but don't commit or publish it; download it from the run's artifacts"
+        type: boolean
+        default: false
       digest_date:
         description: "Digest date YYYY-MM-DD (default: today, UTC). To redo a week's digest after midnight UTC"
         default: ""
@@ -89,9 +93,9 @@ jobs:
         if: ${{ steps.gate.outputs.skip != 'true' && !inputs.check_only }}
         run: python src/weekly.py --cap "${{ github.event.inputs.cap || '3' }}"
 
-      # Blocking (owner's decision 2026-12-05): a quote the audit can't confirm fails the run here, before the commit,
-      # so the digest is not committed or published and notify opens an issue. Nothing is marked read (items.json is
-      # committed with the digest), so the next run reads the same items again.
+      # Backstop (2026-12-07): src/confirm.py already retried or removed every quote that failed either check, so this
+      # should always pass. If it doesn't, something is broken: the run fails before the commit, nothing is published,
+      # and the next run reads the same items again.
       - name: Independent audit (second extraction of every quote; writes digests/proof/)
         id: audit
         if: ${{ steps.gate.outputs.skip != 'true' && !inputs.check_only }}
@@ -110,8 +114,19 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
+      - name: Keep the held digest, proof and state
+        if: ${{ inputs.hold }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: held-digest-${{ github.run_id }}
+          path: |
+            digests/
+            data/items.json
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Commit digest and state
-        if: ${{ steps.gate.outputs.skip != 'true' && !inputs.check_only }}
+        if: ${{ steps.gate.outputs.skip != 'true' && !inputs.check_only && !inputs.hold }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
