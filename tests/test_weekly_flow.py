@@ -305,7 +305,7 @@ def test_the_quote_audit_blocks_and_comes_before_the_commit():
 
 def test_a_failed_weekly_run_notifies_and_does_not_deploy():
     weekly_yml = (WF / "weekly.yml").read_text()
-    assert "abigailhaddad/topic-mail/.github/workflows/notify.yml@15335284bae4b61bf3212f8d4fb349de39259eed" in weekly_yml
+    assert "abigailhaddad/topic-mail/.github/workflows/notify.yml@afd5ffc1268f0646b2521dcafe2fdf4045a1b34c" in weekly_yml
     assert "needs: weekly" in weekly_yml and "result: ${{ needs.weekly.result }}" in weekly_yml
     assert "issues: write" in weekly_yml.split("  notify:")[1]
     site = (WF / "site.yml").read_text()
