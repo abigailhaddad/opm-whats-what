@@ -48,3 +48,11 @@ def test_problems_hold_the_send():
     assert newsletter.problems(MD, {}) == []
     assert newsletter.problems(MD, {"failures": ["x failed"]}) == ["x failed"]
     assert newsletter.problems("# fallback list\n\n## [T](https://x) \n", {})
+
+
+def test_undated_document_keeps_its_link():
+    md = MD.replace("[A rule](https://x.gov/b) (Rule, 2026-12-03)", "[A report](https://x.gov/e.pdf) (document, None)")
+    stories, _ = newsletter.parse(md)
+    assert [len(x["docs"]) for x in stories] == [1, 1]
+    assert newsletter.problems(md, {}) == []
+    assert "[document](https://x.gov/e.pdf)" in newsletter.build("2026-12-08", md)["body"]

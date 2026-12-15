@@ -17,7 +17,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 C = yaml.safe_load((ROOT / "config" / "newsletter.yaml").read_text(encoding="utf-8"))
 T = C["text"]
-DOC = re.compile(r"^(?:- )?\[(?P<title>.+)\]\((?P<url>https?://\S+)\) \((?P<kind>[^()]+), (?P<date>(?:first seen )?\d{4}-\d{2}-\d{2})\)$")
+DOC = re.compile(r"^(?:- )?\[(?P<title>.+)\]\((?P<url>https?://\S+)\) \((?P<kind>[^()]+), (?P<date>(?:first seen )?\d{4}-\d{2}-\d{2}|None)\)$")
 
 
 def parse(md: str) -> tuple[list[dict], list[dict]]:
@@ -36,6 +36,8 @@ def parse(md: str) -> tuple[list[dict], list[dict]]:
 
 def label(d: dict) -> str:
     when = d["date"].removeprefix("first seen ")
+    if when == "None":  # the digest prints None for a document with no date; keep the link, show no date
+        return f"[{d['kind']}]({d['url']})"
     day = date.fromisoformat(when)
     return f"[{d['kind']}, {day:%b} {day.day}]({d['url']})"
 
