@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The week's digest as an email: headlines and document links, no quotes, no model calls.
+"""The week's digest as an email: headlines, document links, and one checked sentence per story (summarize.py).
 
     python src/newsletter.py 2026-12-08 --mode dry-run|draft|send [--example] [--preview-to a@b] [--out out]
 
@@ -42,19 +42,35 @@ def label(d: dict) -> str:
     return f"[{d['kind']}, {day:%b} {day.day}]({d['url']})"
 
 
-def build(week: str, md: str) -> dict | None:
+def full_text(url: str) -> str:
+    """The document's full text, fetched the way the weekly digest fetched it (src/fetch_text.py)."""
+    import requests
+
+    import fetch_text
+
+    item = {"url": url, "source": "web"}
+    if m := re.search(r"federalregister\.gov/documents/\d{4}/\d{2}/\d{2}/([^/]+)/", url):
+        meta = requests.get(f"https://www.federalregister.gov/api/v1/documents/{m[1]}.json?fields[]=raw_text_url",
+                            timeout=60).json()
+        item.update(source="fr", raw_text_url=meta["raw_text_url"])
+    return fetch_text.document_text(item)
+
+
+def build(week: str, md: str, summaries: dict | None = None) -> dict | None:
     """-> {subject, body}, or None for a week with nothing new."""
     import topic_mail
 
     if md.startswith("NOTHING NEW"):
         return None
     stories, also = parse(md)
+    summaries = summaries or {}
     entry = lambda s: f"**{s['headline']}** " + " · ".join(label(d) for d in s["docs"])
+    line = lambda s: entry(s) + (f"\n  {summaries[s['headline']]}" if s["headline"] in summaries else "")
     L = []
     if stories:
-        L += [T["top"], "", entry(stories[0]), ""]
+        L += [T["top"], "", entry(stories[0]), ""] + ([summaries[stories[0]["headline"]], ""] if stories[0]["headline"] in summaries else [])
     if stories[1:]:
-        L += [T["rest"], ""] + [f"- {entry(s)}" for s in stories[1:]] + [""]
+        L += [T["rest"], ""] + [f"- {line(s)}" for s in stories[1:]] + [""]
     if also:
         L += [T["also"], ""] + [f"- {d['title']} ({label(d)})" for d in also] + [""]
     L += [T["full"].format(url=C["site"] + week), "", topic_mail.footer(C["how"], C["repo"], claude=True)]
@@ -93,13 +109,19 @@ def main(argv=None) -> int:
     llm = topic_mail.LLMCheck()
     for p in problems(md, json.loads(raw_path.read_text(encoding="utf-8")) if raw_path.exists() else {}):
         llm.failed("digest", RuntimeError(p))
-    email = build(a.week, md)
+    import summarize
+
+    stories = parse(md)[0]
+    sums, rec = summarize.summarize([{"headline": x["headline"], "docs": x["docs"]} for x in stories], llm, full_text,
+                                    allow={"opm"}) if not md.startswith("NOTHING NEW") else ({}, [])
+    email = build(a.week, md, sums)
     if email is None or not (parse(md)[0] or parse(md)[1]):
         return topic_mail.quiet_exit(llm.problems if a.mode == "send" else [], "opm-whats-what")
     subject = (T["example_prefix"] if a.example else "") + email["subject"]
     if a.out:
         Path(a.out).mkdir(parents=True, exist_ok=True)
         (Path(a.out) / "email.md").write_text(f"Subject: {subject}\n\n{email['body']}", encoding="utf-8")
+        (Path(a.out) / "summaries.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False), encoding="utf-8")
     try:
         r = topic_mail.send(C["topic"], subject, email["body"], edition=a.week + ("-example" if a.example else ""),
                             mode=a.mode, preview_to=a.preview_to, llm=llm)

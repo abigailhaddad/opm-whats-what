@@ -1,7 +1,7 @@
 name: Weekly OPM what's what email
 
 # Emails the week's digest to the "OPM what's what" topic of the Federal Data Stories newsletter (src/newsletter.py,
-# via topic-mail): headlines and document links, no model calls. Runs after a SCHEDULED weekly run that succeeded and
+# via topic-mail): headlines, document links and one checked sentence per story (src/summarize.py). Runs after a SCHEDULED weekly run that succeeded and
 # sends only when the repository variable SEND_ENABLED is "true". Separate from the weekly and site workflows so a
 # held or failed email never stops the website. By hand: pick a digest date; the default mode sends nothing.
 # A send is held (draft saved, exit 3) when the digest run had problems.
@@ -20,6 +20,10 @@ on:
         type: choice
         options: [dry-run, draft, send]
         default: dry-run
+      example:
+        description: "Example: save a labelled draft and email a test copy to the PREVIEW_TO secret only (overrides mode)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -70,6 +74,8 @@ jobs:
         with:
           run: python src/newsletter.py "$WEEK" "$@" --out out
           mode: ${{ inputs.mode }}
+          example: ${{ inputs.example }}
+          preview-to: ${{ secrets.PREVIEW_TO }}   # a secret so the address stays out of this public repo's logs
           send-enabled: ${{ vars.SEND_ENABLED }}
           default-mode: dry-run
 
@@ -91,4 +97,5 @@ jobs:
     with:
       result: ${{ needs.email.result }}
       title: Weekly OPM what's what email failed
+      example: ${{ inputs.example == true }}
       mode: ${{ inputs.mode || '' }}
