@@ -56,3 +56,8 @@ def test_undated_document_keeps_its_link():
     assert [len(x["docs"]) for x in stories] == [1, 1]
     assert newsletter.problems(md, {}) == []
     assert "[document](https://x.gov/e.pdf)" in newsletter.build("2026-12-08", md)["body"]
+
+
+def test_resend_wording_is_plain_and_apologizes_first():
+    assert newsletter.T["resend_prefix"] == "Updated: "
+    assert newsletter.T["resend_note"].startswith("Sorry")

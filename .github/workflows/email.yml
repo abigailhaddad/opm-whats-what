@@ -24,6 +24,10 @@ on:
         description: "Example: save a labelled draft and email a test copy to the PREVIEW_TO secret only (overrides mode)"
         type: boolean
         default: false
+      resend:
+        description: "Resend: a second send of a week already sent, with an Updated: subject and an apology note first (its own edition, so it is not blocked as a repeat)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -72,6 +76,7 @@ jobs:
         uses: abigailhaddad/topic-mail/.github/actions/send-mode@afd5ffc1268f0646b2521dcafe2fdf4045a1b34c
         env:
           WEEK: ${{ steps.digest.outputs.week }}
+          RESEND: ${{ inputs.resend && '1' || '' }}
         with:
           run: python src/newsletter.py "$WEEK" "$@" --out out
           mode: ${{ inputs.mode }}
