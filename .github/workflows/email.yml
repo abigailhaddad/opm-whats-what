@@ -45,7 +45,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          # a scheduled run builds from main; a dispatch builds from the branch it was started on
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'main' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
