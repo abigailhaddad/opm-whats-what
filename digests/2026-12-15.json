@@ -1,0 +1,942 @@
+{
+ "results": {
+  "https://www.opm.gov/about-us/reports-publications/agency-reports/federal-student-loan-repayment-program-calendar-year-2025-report-for-congress.pdf": {
+   "findings": {
+    "plain_summary": "OPM's report to Congress says 33 of 106 responding agencies paid about $49.9 million in student loan repayment benefits to 9,588 employees in CY 2025, down 67 percent in dollars from $150.8 million in CY 2024. Eleven agencies paid over $1 million each and accounted for 93.6 percent of spending, led by the Department of War, DHS, and VA.",
+    "items": [
+     {
+      "headline": "OPM reports SLRP spending fell 67 percent and recipients fell 43 percent in CY 2025",
+      "what_changes": "Agencies paid $49.9 million to 9,588 employees in CY 2025, against $150.8 million and 16,851 employees in CY 2024. The average payment fell 42 percent to $5,203.91, and OPM says this saved taxpayers $100.9 million compared with CY 2024.",
+      "summary_status": "in",
+      "speaker": "OPM",
+      "quote": "Program activity contracted sharply in CY 2025. Total SLRP benefits paid decreased 67 percent and the number of employees receiving benefits decreased 43 percent.",
+      "page": 3,
+      "section": "Executive Summary"
+     },
+     {
+      "headline": "The Director's message attributes agencies' reduced use of SLRP to hiring freeze and workforce-optimization orders, but says the data do not establish the cause",
+      "what_changes": "OPM cites the January 2025 hiring freeze memorandum, Executive Order 14210, and OPM/OMB's February 26, 2025 RIF guidance as context for agencies using fewer discretionary incentives. The Director states the payment data show the decline but do not by themselves establish its cause.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "The reported payment data show this decline but do not, by themselves, establish its cause.",
+      "page": 2,
+      "section": "Message from the Director"
+     },
+     {
+      "headline": "Eleven agencies accounted for 93.6 percent of SLRP spending and 95.0 percent of recipients, with the Department of War paying $16.2 million",
+      "what_changes": "The 11 agencies paying over $1 million each together paid $46.7 million to 9,106 employees. The Department of War ranked first at $16,198,377 for 1,966 employees; DHS had the most recipients (4,252) at $6.15 million, followed by VA at $5.8 million.",
+      "summary_status": "vague",
+      "speaker": "OPM",
+      "quote": "In CY 2025, 11 agencies each paid more than $1 million in SLRP benefits. Together, these agencies represented 93.6 percent of Governmentwide SLRP expenditures and 95.0 percent of Governmentwide recipients.",
+      "page": 7,
+      "section": "III. Agencies Providing SLRP Benefits Greater than $1 Million"
+     },
+     {
+      "headline": "73 of 106 responding agencies reported paying no student loan repayment benefits, up from 49 of 85 in CY 2024",
+      "what_changes": "The number of agencies reporting no use rose by 24, or 49 percent, even as response to the data call grew by 21 agencies. Agencies reporting no use include the Department of Education, GSA, SEC, SBA, SSA, CFPB and many inspectors general.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "OPM received responses from 106 reporting agencies: 33 reported using the authority during CY 2025, and 73 reported not using it.",
+      "page": 7,
+      "section": "II. OPM's Annual Request to Agencies for SLRP Reports and Agency Responses"
+     },
+     {
+      "headline": "VA's average payment of $15,540.99 reflects higher statutory limits available to that department",
+      "what_changes": "A footnote says VA may make repayments under 38 U.S.C. 706(e) subject to limits of $40,000 per employee per calendar year and $100,000 in total, above the general SLRP limits of $10,000 and $60,000. VA paid $5.8 million to 373 employees.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Under 38 U.S.C. 706(e), the Department of Veterans Affairs may make student loan repayments pursuant to 5 U.S.C. 5379(b), subject to higher limits of $40,000 per employee per calendar year and $100,000 in total.",
+      "page": 8,
+      "section": "IV. CY 2025 Agencies Providing SLRP Benefits Exceeding $1 Million"
+     },
+     {
+      "headline": "Criminal investigators dominate DHS recipients, with 2,364 of 4,252 employees paid",
+      "what_changes": "Among the largest occupational groupings, DHS 1811 Criminal Investigators numbered 2,364, followed by 474 Officers and 202 Administrative Operations Specialists. At the Department of War, contract specialists (306) and general engineers (185) were the largest groups.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Department of Homeland Security largest occupational-series groupings in the position data included 1811 Criminal Investigator (2,364); 0083 Officer (474); 0301 Administrative Operations Specialist (202).",
+      "page": 8,
+      "section": "IV. CY 2025 Agencies Providing SLRP Benefits Exceeding $1 Million"
+     },
+     {
+      "headline": "OPM restates the SLRP statutory limits and the three-year service agreement with repayment obligations",
+      "what_changes": "Agencies may pay up to $10,000 per employee per calendar year and $60,000 in aggregate, in return for a service agreement of at least 3 years. Employees who leave voluntarily or are separated for misconduct, unacceptable performance, or a negative suitability determination must reimburse the agency, though agencies may waive recovery.",
+      "summary_status": "vague",
+      "speaker": "OPM",
+      "quote": "Under the law, agencies may make payments to a loan holder of up to $10,000 for an employee in a calendar year (CY), up to an aggregate maximum of $60,000 for any one employee.",
+      "page": 6,
+      "section": "I. Background"
+     },
+     {
+      "headline": "OPM's data call counted only CY 2025 payments made under 5 U.S.C. 5379 and 5 CFR part 537",
+      "what_changes": "Agencies were told not to include employees approved for benefits who received no CY 2025 payment, nor repayments made under other statutory authorities. Position data had to identify pay plan, four-digit occupational series, title and position count.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Agencies were instructed not to include employees who were approved for benefits but did not receive a CY 2025 payment and not to include student loan repayments made under other statutory authorities.",
+      "page": 7,
+      "section": "II. OPM's Annual Request to Agencies for SLRP Reports and Agency Responses"
+     },
+     {
+      "headline": "OPM says it will keep supporting agency use of SLRP for targeted needs while applying greater spending discipline",
+      "what_changes": "The conclusion says agencies must ensure SLRP and other discretionary benefits are commensurate with results, and that OPM will work with agencies to target the benefit where it is truly necessary for mission and program needs.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "OPM will continue to work with agencies to ensure student loan repayment benefits are used as a strategic workforce tool, targeted where they are truly necessary to support agency mission and program needs.",
+      "page": 9,
+      "section": "V. Conclusion"
+     }
+    ],
+    "could_not_determine": []
+   },
+   "model": "claude-sonnet-5-5",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 40700,
+    "output_tokens": 2441
+   },
+   "cost_usd": 0.0529,
+   "verification": [
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    }
+   ]
+  },
+  "https://www.federalregister.gov/documents/2026/12/08/2026-24894/acknowledgment-and-certification-of-federal-employee-nondisclosure-obligations": {
+   "findings": {
+    "plain_summary": "OPM issued Optional Form 250, a Government-wide certification that agencies may choose to have new and current employees sign acknowledging existing nondisclosure obligations. After 3,015 unique comments, OPM dropped the draft's five-year post-employment permission rule, royalty assignment and irreparable-harm provisions, narrowed the covered information, and added whistleblower statements and notices to the form.",
+    "items": [
+     {
+      "headline": "OPM says an agency may deny access, reassign, discipline or take suitability action against employees who refuse to sign, where access is essential to the job.",
+      "what_changes": "The final form makes signature a condition of access to Protected Government Information or to agency systems that hold it. Where that access is essential to the position, refusal may lead to denial of access, reassignment, discipline, suitability action or other employment action, but only after any procedures required by law, regulation, a collective-bargaining agreement or agency policy.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Where such access is essential to the position, refusal to sign may result in denial of access, reassignment, disciplinary action, suitability action, or other employment action, but only after any procedures required by law, regulation, an applicable collective-bargaining agreement, or agency policy, consistent with 5 CFR part 731, 5 CFR part 752 where the action is an adverse action within the meaning of that part, the basic requirements for employment practices at 5 CFR 300.103, and 5 U.S.C. 2302(b)(13).",
+      "page": 80216,
+      "section": "II.F. Consequences of Refusal To Sign"
+     },
+     {
+      "headline": "OPM removed the draft's five-year post-employment restriction and blanket written-permission requirement for former employees.",
+      "what_changes": "Under the final form, a former employee's safeguarding duty lasts only as long as the information remains protected by applicable authority. Prior agency review is required only where existing law, an Executive order, regulation, agency policy, a valid nondisclosure agreement or access terms already require it.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "The fixed five-year term has been removed; under section 11, safeguarding obligations continue only for so long as the information remains protected by applicable authority, and the Certification neither extends nor shortens any legally applicable period.",
+      "page": 80216,
+      "section": "II.C. Post-Employment Obligations"
+     },
+     {
+      "headline": "OPM removed the draft's irreparable-harm stipulation, injunction-without-bond clause, D.C. venue consent and royalty assignment.",
+      "what_changes": "In response to 12 commenters, OPM deleted these remedies provisions. The final form says violations may lead to action only as authorized by applicable law and after legally required procedures, and permits recovery of proceeds from an unauthorized disclosure only to the extent law authorizes it.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Section 7 of the final Form provides that violations may result in administrative, disciplinary, suitability, security, contractual, civil, or criminal action only as authorized by applicable law and after any procedures required by law, regulation, or agency policy.",
+      "page": 80216,
+      "section": "II.D. Remedies"
+     },
+     {
+      "headline": "OPM replaced \"Confidential Government Information\" with a narrower \"Protected Government Information\" defined by a knowledge standard.",
+      "what_changes": "The new term covers only non-public information that the employee knows or reasonably should know is protected by an identified legal authority. OPM dropped labels such as \"internal agency operations,\" \"procurement processes\" and \"personnel matters.\" The definition excludes publicly available information, the employee's own records, and information disclosed through a legally protected channel.",
+      "summary_status": "vague",
+      "speaker": "OPM",
+      "quote": "OPM has replaced the term with ``Protected Government Information'' and narrowed its scope.",
+      "page": 80215,
+      "section": "II.B. Definition of Covered Information"
+     },
+     {
+      "headline": "OPM added the statutory anti-gag statement including the Office of Special Counsel, plus a whistleblower notice and a trade-secret immunity notice.",
+      "what_changes": "Section 10 of the form sets out the 5 U.S.C. 2302(b)(13)(A) statement verbatim, including \"or the Office of Special Counsel.\" At the Office of Special Counsel's request OPM added a Whistleblower Protection Act notice after the Privacy Act Statement. OPM also added the 18 U.S.C. 1833(b) trade-secret immunity notice and a Speak Out Act reference.",
+      "summary_status": "vague",
+      "speaker": "OPM",
+      "quote": "At the Office of Special Counsel's request, OPM also added a Whistleblower Protection Act and Whistleblower Protection Enhancement Act notice after the Privacy Act Statement.",
+      "page": 80216,
+      "section": "II.E. Whistleblower Protections and Protected Disclosures"
+     },
+     {
+      "headline": "OPM says agencies that use the form would give it to new hires at onboarding and to current employees, and file it in the eOPF.",
+      "what_changes": "The form would be administered at onboarding and to current employees, and a signature requirement could be advertised in job announcements. It would be re-executed on an agency change or break in service, but not for every position change within an agency. The signed form would be stored in the employee's Electronic Official Personnel Folder.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Should agencies elect to use the Form, it would be administered to newly hired employees as part of the onboarding process and to current Federal employees.",
+      "page": 80214,
+      "section": "I. Background and Authority"
+     },
+     {
+      "headline": "OPM kept the requirement to document a refusal to sign in the employee's personnel folder and rejected a Privacy Act objection to it.",
+      "what_changes": "OPM rejected one commenter's argument that recording a refusal conflicts with 5 U.S.C. 552a(e)(7). It said the record is a routine personnel record maintained under OPM/GOVT-1 and a NARA-approved schedule, and that any action based on a refusal may follow only after legally required procedures.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "OPM has retained the documentation requirement, which is necessary to administer the Form, but has narrowed and clarified the consequences of refusal as described in section II.F above.",
+      "page": 80225,
+      "section": "III.10. Refusal To Sign, eOPF Documentation, and the Privacy Act Statement"
+     },
+     {
+      "headline": "OPM says the form may be given to political appointees, including noncareer SES and Schedule C employees.",
+      "what_changes": "Responding to commenters who said political appointees may have been behind cited leaks, OPM said nothing limits the form to career employees. It expects agencies that use the form to apply it uniformly regardless of appointment type, without displacing any position-specific statutory limits.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Nothing in the Form or in this notice limits the Form to career employees or prevents an agency from administering it to political appointees, including noncareer members of the Senior Executive Service and employees serving under Schedule C appointments, and OPM expects that agencies electing to use the Form will administer it uniformly to covered employees without regard to the type of appointment.",
+      "page": 80223,
+      "section": "III.8. Necessity and Evidentiary Basis for the Form"
+     },
+     {
+      "headline": "OPM does not rely on 5 U.S.C. 3301 for any consequence of an incumbent employee's refusal to sign.",
+      "what_changes": "OPM said its authority over current employees rests on 5 U.S.C. 7301 and 5 U.S.C. 1103 and 1104. It also said any action against an incumbent must come under an independently applicable authority such as 5 CFR part 752 or, where its terms are met, part 731.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Because 5 U.S.C. 3301 addresses the admission of individuals into the civil service and the fitness of applicants for the employment sought, OPM does not rely on that section as authority for any consequence attaching to an incumbent employee's refusal to sign.",
+      "page": 80229,
+      "section": "III.14. Relationship to OPM's Suitability Rulemakings; Scope of Suitability Authority"
+     },
+     {
+      "headline": "OPM declined requests from 19 commenters to withdraw the proposal, and it also rejected calls to republish it for another comment period.",
+      "what_changes": "OPM said the revisions narrow the draft and are a logical outgrowth of it. It said the 30-day comment period was adequate because no statute requires a longer one for this kind of notice.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "OPM declines to abandon the initiative or to withdraw and republish the document for an additional comment period.",
+      "page": 80232,
+      "section": "III.22. Requests To Withdraw the Proposed Document"
+     },
+     {
+      "headline": "OPM says an agency's choice to use the form does not relieve it of bargaining obligations to unions.",
+      "what_changes": "After union comments, OPM said adopting the form does not change conditions of employment because it creates no new obligations. It also said nothing in the notice relieves an agency of any chapter 71 bargaining obligation, and the form's section 10 preserves communications with union representatives and the FLRA.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Because the final Form acknowledges obligations that already exist and imposes no new conditions of employment, OPM does not believe that an agency's adoption of the Form effects a change in conditions of employment; in any event, nothing in this notice relieves an agency of any bargaining obligation it may have under 5 U.S.C. chapter 71 in connection with its election to use this Form.",
+      "page": 80226,
+      "section": "III.11. Union Representation and Collective Bargaining"
+     },
+     {
+      "headline": "OPM says the form applies only to Federal civilian employees and not to contractor personnel.",
+      "what_changes": "Responding to a contractor-related comment, OPM said the covered group includes experts and consultants appointed under 5 U.S.C. 3109, student volunteers and detailees. Contractor nondisclosure obligations stay under the FAR, statutes and contract terms.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "The Form applies only to Federal civilian employees, which includes experts and consultants appointed under 5 U.S.C. 3109, student volunteers, and detailees.",
+      "page": 80232,
+      "section": "III.21. Applicability to Contractor Personnel"
+     }
+    ],
+    "could_not_determine": []
+   },
+   "model": "claude-sonnet-5-5",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 62887,
+    "output_tokens": 5483
+   },
+   "cost_usd": 0.0903,
+   "verification": [
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    }
+   ]
+  },
+  "https://www.opm.gov/news/secrets-of-opm/there-is-nothing-new-under-the-sun/": {
+   "findings": {
+    "plain_summary": "In a blog-style post, OPM describes new regulations taking effect in January that set a default 30-day performance improvement plan for employees rated below satisfactory, with removal procedures if the plan is not met. It also says agencies no longer need to use tables of penalties, settlement agreements that conceal performance history are no longer permitted, and it cites rating-distribution targets and MSPB changes to the Douglas Factors.",
+    "items": [
+     {
+      "headline": "OPM says employees rated below satisfactory must get a 30-day PIP, and supervisors must start removal if the plan is not met.",
+      "what_changes": "OPM says the default is a 30-day performance improvement plan for any employee rated below satisfactory. If the employee does not meet the plan's requirements, supervisors are required to begin removal procedures, while agencies get some discretion to propose different remedies. The changes take effect in January.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Employees who receive a rating below satisfactory must be placed on a 30-day performance improvement plan (PIP) designed to determine whether they can promptly demonstrate their ability to perform acceptably. If the employee is unable to satisfy the requirements of the PIP, supervisors are required to begin removal procedures for the employee.",
+      "page": 1,
+      "section": "A new day"
+     },
+     {
+      "headline": "OPM says settlement agreements that hide an employee's past performance from other agencies are no longer permitted.",
+      "what_changes": "OPM says so-called settlement agreements that let underperforming employees move to other agencies without the circumstances being disclosed are now prohibited. OPM says these agreements deprived hiring agencies of information that may be material to hiring decisions.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "So called “settlement agreements” blind other agencies to an employee’s previous performance, depriving them of information that, if known, may be material to the agency’s decision to hire the employee. These settlements are also no longer permitted.",
+      "page": 1,
+      "section": "A new day"
+     },
+     {
+      "headline": "OPM says agencies are no longer required to use tables of penalties and that removal proceedings are the default remedy.",
+      "what_changes": "OPM describes tables of penalties and progressive discipline as practices that let underperformers stay on the job. Under the new rules, agencies are not required to use them, and a removal proceeding is the default.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Agencies are no longer required to use this practice. In its place, a removal proceeding is the default remedy.",
+      "page": 1,
+      "section": "A new day"
+     },
+     {
+      "headline": "OPM says MSPB is replacing the twelve Douglas Factors with a \"totality of the circumstances\" review of adverse actions.",
+      "what_changes": "OPM says the Merit Systems Protection Board has issued rules replacing its twelve-factor Douglas review with a more holistic standard. OPM says this lets supervisors act knowing MSPB is less likely to re-weigh the factors after the fact.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "In particular, they are replacing a more rigid structure that set out a set of twelve rules by which the actions were reviewed (known as the Douglas Factors) with a more holistic and efficient “totality of the circumstances” review.",
+      "page": 1,
+      "section": "But wait, there’s more"
+     },
+     {
+      "headline": "OPM says it is aiming for no more than 40 percent of employees rated as exceeding expectations this year and has guided agencies to give at least 60 percent of bonus money to high performers.",
+      "what_changes": "OPM reports that above-average ratings fell to 59 percent in FY2025 and that the share of senior executives rated that way fell from 96 to 69 percent. It sets a 40 percent target for exceeding-expectations ratings this year and guides agencies to direct at least 60 percent of annual bonus money to high performers.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "This year, we are aiming for no more than 40 percent of employees to be rated as exceeding expectations, and we have guided agencies to give at least 60 percent of annual bonus money to their high performers.",
+      "page": 1,
+      "section": "But wait, there’s more"
+     },
+     {
+      "headline": "OPM says 99.7 percent of federal employees are rated satisfactory or above, and barely half of the roughly 6,000 rated below expectations are removed in a typical year.",
+      "what_changes": "OPM cites the rating figure to argue that agencies have not held employees to minimum performance standards. It says about 6,000 of roughly two million civilian employees are rated below expectations.",
+      "summary_status": "vague",
+      "speaker": "OPM",
+      "quote": "That means that of the roughly two million civilian federal employees, about 6,000 are rated as performing below expectations. And, in a typical year, barely half of those individuals are actually removed from federal service for their inability to performance at acceptable levels.",
+      "page": 1,
+      "section": "There is nothing new under the sun"
+     }
+    ],
+    "could_not_determine": []
+   },
+   "model": "claude-sonnet-5-5",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 4326,
+    "output_tokens": 1635
+   },
+   "cost_usd": 0.0125,
+   "verification": [
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    }
+   ]
+  },
+  "https://www.opm.gov/news/news-releases/new-opm-rule-speeds-action-on-poor-performance-and-misconduct/": {
+   "findings": {
+    "plain_summary": "OPM announced a final rule that requires supervisors to use performance improvement plans of no more than 30 calendar days for underperformers, after which agencies must propose removal if performance stays unacceptable. It also ends the requirement to work through lesser penalties first and restricts settlement agreements that erase or conceal accurate records of poor performance or misconduct.",
+    "items": [
+     {
+      "headline": "OPM caps performance improvement plans at 30 calendar days and requires agencies to propose removal if performance stays unacceptable.",
+      "what_changes": "The rule requires supervisors to use performance improvement plans for underperformers and limits them to no more than 30 calendar days, down from an average of 50 to 110. If performance is still unacceptable at the end, agencies must propose removal and move promptly toward a decision.",
+      "summary_status": "in",
+      "speaker": "OPM",
+      "quote": "The rule requires supervisors to utilize performance improvement plans for underperforms and to restrict them to no more than 30 calendar days, from an average of between 50 and 110.",
+      "page": 1,
+      "section": "Performance improvement plans"
+     },
+     {
+      "headline": "OPM ends the requirement that agencies work through lesser penalties before proposing removal.",
+      "what_changes": "Agencies no longer have to progress through a series of lesser penalties before taking an action that fits the circumstances, including proposing removal when warranted.",
+      "summary_status": "in",
+      "speaker": "OPM",
+      "quote": "The new rule also no longer requires agencies to work through a series of lesser penalties before taking an action that fits the circumstances, including proposing removal when warranted.",
+      "page": 1,
+      "section": "Progressive discipline"
+     },
+     {
+      "headline": "OPM restricts settlement agreements that erase or conceal accurate records of poor performance or misconduct.",
+      "what_changes": "The rule limits the use of settlement agreements to erase or conceal accurate records of poor performance or misconduct. OPM says this closes a loophole that let employees move between agencies without their past performance and conduct following them.",
+      "summary_status": "in",
+      "speaker": "OPM",
+      "quote": "It also restricts the use of settlement agreements to erase or conceal accurate records of poor performance or misconduct, closing a loophole that allow agencies to move from agency to agency without their past performance and conduct following them.",
+      "page": 1,
+      "section": "Settlement agreements"
+     }
+    ],
+    "could_not_determine": []
+   },
+   "model": "claude-sonnet-5-5",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 2470,
+    "output_tokens": 775
+   },
+   "cost_usd": 0.0063,
+   "verification": [
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    }
+   ]
+  },
+  "https://www.opm.gov/chcoc/latest-memos/closing-of-federal-government-executive-departments-and-agencies-on-thursday-december-24-2026.pdf": {
+   "findings": {
+    "plain_summary": "OPM's memo tells agencies that an Executive order excuses most federal employees from duty on Thursday, December 24, 2026, and that the day is treated as a holiday for pay and leave purposes. An attached Q&A explains how the day affects annual leave, \"in lieu of\" holidays, alternative work schedules, and holiday premium pay.",
+    "items": [
+     {
+      "headline": "OPM says \"use or lose\" annual leave scheduled for December 24 is forfeited if the employee cannot use it by January 9, 2027",
+      "what_changes": "OPM's Q&A says an employee with \"use or lose\" annual leave scheduled for December 24 who cannot reschedule it before the leave year ends (for most employees, January 9, 2027) will forfeit it, and the law generally does not allow restoration. Employees may donate excess annual leave through voluntary leave transfer programs.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "If an employee has scheduled “use or lose” annual leave for Thursday, December 24, and is unable to reschedule that leave for use before the end of the leave year (that is, for most employees, January 9, 2027), the leave will be forfeited.",
+      "page": 3,
+      "section": "Attachment, Q2 (Leave)"
+     },
+     {
+      "headline": "OPM says standby-duty premium pay recipients and firefighters get no holiday time off and may still be charged annual leave on December 24",
+      "what_changes": "Employees receiving annual premium pay for standby duty under 5 U.S.C. 5545(c)(1), and firefighters under 5 U.S.C. 5545b, are not entitled to holiday time off for December 24. They may continue to be charged for annual leave scheduled that day, and they are not entitled to holiday premium pay.",
+      "summary_status": "vague",
+      "speaker": "OPM",
+      "quote": "However, employees who receive annual premium pay for standby duty under 5 U.S.C. 5545(c)(1) and firefighters who are covered by the special pay provisions of 5 U.S.C. 5545b are not entitled to holiday time off and may continue to be charged for any scheduled annual leave on December 24.",
+      "page": 3,
+      "section": "Attachment, Q1 (Leave)"
+     },
+     {
+      "headline": "OPM says part-time and intermittent employees get no \"in lieu of\" holiday for December 24 or 25",
+      "what_changes": "Part-time employees are entitled to a holiday only if they have a regularly scheduled basic tour of duty on the actual holiday, and intermittent employees may not be paid for holidays not worked. Agencies may use discretionary administrative leave for part-time employees whose offices are closed.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "No, there is no authority to grant “in lieu of” holidays to part-time or intermittent employees on either day.",
+      "page": 4,
+      "section": "Attachment, Q4 (\"In lieu of\" Holiday)"
+     },
+     {
+      "headline": "OPM says flexible-schedule employees working more than 8-hour days must make up hours for the December 24 and 25 holidays",
+      "what_changes": "Because each holiday is only 8 hours under 5 U.S.C. 6124, full-time flexible-schedule employees whose holiday falls on a longer workday must work extra hours or use leave, credit hours, or compensatory time to meet the 80-hour biweekly requirement. On 9-hour days, that is 2 hours across the two holidays.",
+      "summary_status": "vague",
+      "speaker": "OPM",
+      "quote": "For example, if the December 24 and December 25 holidays (or associated “in lieu of” holidays) fall on 9-hour workdays of an employee’s flexible work schedule, the employee would need to account for 2 hours (1 hour for each holiday).",
+      "page": 5,
+      "section": "Attachment, Q6 (\"In lieu of\" Holiday)"
+     },
+     {
+      "headline": "OPM says employees required to work basic hours on December 24 get holiday premium pay, with a 2-hour minimum",
+      "what_changes": "An employee required to work nonovertime hours on December 24 is entitled to holiday premium pay under 5 U.S.C. 5546(b), in addition to regular pay. Employees assigned to work during their regularly scheduled tour get a minimum of 2 hours of premium pay, and part-time employees get none for work on an \"in lieu of\" holiday.",
+      "summary_status": "in",
+      "speaker": "OPM",
+      "quote": "Employees assigned to work on a holiday during their regularly scheduled tour of duty are entitled to a minimum of 2 hours of holiday premium pay. (See 5 U.S.C. 5546(c).)",
+      "page": 9,
+      "section": "Attachment, Q9 (Holiday Premium Pay)"
+     },
+     {
+      "headline": "OPM sets \"in lieu of\" holidays for employees on schedules that do not include December 24 or 25, including Sunday-through-Thursday and Saturday-through-Wednesday schedules",
+      "what_changes": "For full-time employees whose December 24 or 25 falls on a nonworkday, the \"in lieu of\" holiday is generally the preceding workday, such as December 23, or the following day if a deemed Sunday is designated. OPM gives worked examples for three schedule types, with dates from December 22 to December 27.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "If the holiday falls on Friday, the “in lieu of” holiday is the preceding workday, Wednesday, December 23 (because Thursday, December 24 is now a holiday), OR, if Friday is the deemed Sunday, the “in lieu of” holiday is the following Sunday, December 27.",
+      "page": 7,
+      "section": "Attachment, Q7 (\"In lieu of\" Holiday)"
+     },
+     {
+      "headline": "OPM says agency heads may designate a different \"in lieu of\" holiday for compressed-schedule employees to prevent adverse agency impact",
+      "what_changes": "For full-time employees on compressed work schedules whose AWS day off is December 24 or 25, the preceding workday is the \"in lieu of\" holiday. The agency head may designate a different one if needed to prevent an \"adverse agency impact.\"",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "For full-time employees on compressed work schedules, if the head of an agency determines that a different “in lieu of” holiday is necessary to prevent an “adverse agency impact,” he or she may designate a different “in lieu of” holiday.",
+      "page": 4,
+      "section": "Attachment, Q5 (\"In lieu of\" Holiday)"
+     }
+    ],
+    "could_not_determine": []
+   },
+   "model": "claude-sonnet-5-5",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 7900,
+    "output_tokens": 2183
+   },
+   "cost_usd": 0.0188,
+   "verification": [
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    }
+   ]
+  },
+  "https://www.opm.gov/news/news-releases/us-tech-force-opens-applications-for-cybersecurity-software-engineers-to-protect-critical-federal-systems/": {
+   "findings": {
+    "plain_summary": "OPM opened applications for a new cybersecurity software engineer role in the US Tech Force, with applicants asked to apply and join the talent network by December 28, 2026. The engineers are to evaluate the current state of cybersecurity in government systems and design and implement SI-enabled protections.",
+    "items": [
+     {
+      "headline": "OPM sets a December 28, 2026 deadline to apply for the Tech Force cybersecurity engineer role and join the talent network.",
+      "what_changes": "OPM directs interested candidates to apply and sign up for the Tech Force talent network by December 28, 2026. The release gives links for both but no further application details.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Answer the Call. Apply\nhere\nand sign up for the talent network\nhere\nby December 28, 2026.",
+      "page": 1,
+      "section": "Press release closing call to action"
+     },
+     {
+      "headline": "OPM says Tech Force is recruiting engineers to evaluate federal cybersecurity and build SI-enabled protections.",
+      "what_changes": "The new role is aimed at engineers who can assess the current state of cybersecurity across government systems. They would also design and implement what OPM calls the next generation of SI-enabled protections.",
+      "summary_status": "in",
+      "speaker": "OPM",
+      "quote": "US Tech Force is recruiting engineers with the experience to evaluate the current state of cybersecurity among government systems and to design and implement the next generation of SI-enabled protections.",
+      "page": 1,
+      "section": "Press release body"
+     },
+     {
+      "headline": "OPM Director Scott Kupor says the role is for engineers who can implement leading SI technologies against adversaries.",
+      "what_changes": "Kupor says federal services affecting millions of Americans need engineers who know how to implement leading SI technologies. He invites those interested in large-scale cybersecurity challenges to apply.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "\"Millions of Americans rely on federal services to work when they need them. Protecting those services requires engineers who understand how best to implement leading SI technologies to stay well ahead of our adversaries,\" OPM Director Scott Kupor said .",
+      "page": 1,
+      "section": "Press release body (Director Kupor quote)"
+     }
+    ],
+    "could_not_determine": []
+   },
+   "model": "claude-sonnet-5-5",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 2473,
+    "output_tokens": 731
+   },
+   "cost_usd": 0.0061,
+   "verification": [
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    }
+   ]
+  },
+  "https://www.federalregister.gov/documents/2026/12/11/2026-25187/submission-for-review-3206-new-health-benefits-cancellationsuspension-confirmation-ri-79-9": {
+   "findings": {
+    "plain_summary": "OPM is seeking public comment through January 11, 2027 on RI 79-9, a form annuitants sign to cancel or suspend FEHB/PSHB health coverage, which is already in use without OMB approval. The notice estimates 30,000 respondents at 10 minutes each, or 5,000 burden hours.",
+    "items": [
+     {
+      "headline": "OPM says canceling FEHB/PSHB coverage for most reasons under Option B prevents re-enrollment and bars the annuitant and family from free temporary extension, continuation, or conversion coverage.",
+      "what_changes": "Under RI 79-9 Option B, an annuitant who cancels enrollment for any reason other than coverage under a family member's enrollment cannot re-enroll. Neither the annuitant nor covered family members are then eligible for the free 31-day Temporary Extension of Coverage, Temporary Continuation of Coverage, or conversion to an individual contract.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Option B prevents re-enrollment in the case of cancellation for any other reason, in which case, neither the annuitant nor covered family members are eligible for the free 31-day Temporary Extension of Coverage (TEC), Temporary Continuation of Coverage or conversion to an individual health benefits contract.",
+      "page": 81540,
+      "section": "SUPPLEMENTARY INFORMATION"
+     },
+     {
+      "headline": "OPM discloses that the RI 79-9 form is a collection already in use without OMB approval, with 30,000 respondents and 5,000 burden hours estimated.",
+      "what_changes": "OPM estimates 30,000 respondents, each taking 10 minutes, for 5,000 total burden hours, on an occasional basis. Comments are accepted until January 11, 2027 through reginfo.gov.",
+      "summary_status": "vague",
+      "speaker": "OPM",
+      "quote": "Number of Respondents: 30,000.\n    Estimated Time per Respondent: 10 minutes.\n    Total Burden Hours: 5,000.",
+      "page": 81540,
+      "section": "Analysis"
+     },
+     {
+      "headline": "OPM says Option A cancellations allow re-enrollment and Options C, D, and E allow suspension for Medicare Advantage, TRICARE, CHAMPVA, Medicaid and similar programs.",
+      "what_changes": "Option A permits re-enrollment if the enrollment was canceled because the annuitant is covered under a family member's FEHB/PSHB enrollment. Options C, D, and E allow suspension for specified other coverage, with voluntary re-enrollment during Open Season, and re-enrollment as a qualifying life event under certain circumstances if the other coverage is involuntarily lost.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Option A allows re-enrollment if an enrollment was previously canceled due to coverage under a family member's FEHB/PSHB enrollment.",
+      "page": 81540,
+      "section": "SUPPLEMENTARY INFORMATION"
+     },
+     {
+      "headline": "OPM says a request to cancel or suspend coverage is not processed until the annuitant returns the signed form.",
+      "what_changes": "The individual must sign and return RI 79-9 to OPM. OPM says it does not process the request until the signed form is received.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "The individual must sign and return the form to OPM. A request is not processed until the signed form is returned to OPM.",
+      "page": 81540,
+      "section": "SUPPLEMENTARY INFORMATION"
+     }
+    ],
+    "could_not_determine": []
+   },
+   "model": "claude-sonnet-5-5",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 3598,
+    "output_tokens": 1180
+   },
+   "cost_usd": 0.0095,
+   "verification": [
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    }
+   ]
+  },
+  "https://www.federalregister.gov/documents/2026/12/10/2026-25075/family-and-medical-leave-act-withdrawal": {
+   "findings": {
+    "plain_summary": "OPM withdrew its October 15, 2026 direct final rule that would have updated its FMLA regulations in 5 CFR part 630, subpart L, to reflect statutory changes, effective December 10, 2026. OPM says it received a significant adverse comment and will address the comments received in a later rulemaking.",
+    "items": [
+     {
+      "headline": "OPM withdrew its October 2026 FMLA direct final rule effective December 10, 2026, after receiving a significant adverse comment.",
+      "what_changes": "The direct final rule published October 15, 2026 (91 FR 65437), which amended 5 CFR part 630, subpart L, to reflect statutory changes, is withdrawn. The withdrawal takes effect December 10, 2026, so the rule's revisions will not take effect.",
+      "summary_status": "in",
+      "speaker": "OPM",
+      "quote": "The direct final rule published on October 15, 2026 (91 FR 65437), is withdrawn, effective December 10, 2026.",
+      "page": 80835,
+      "section": "DATES"
+     },
+     {
+      "headline": "The direct final rule had said it would be withdrawn if OPM received significant adverse comments by November 16, 2026.",
+      "what_changes": "OPM says a significant adverse comment was received, which triggered the withdrawal under the terms stated in the direct final rule. The notice says only one such comment was received and does not identify who submitted it or what it said.",
+      "summary_status": "vague",
+      "speaker": "OPM",
+      "quote": "The direct final rule stated that it would be withdrawn if OPM received significant adverse comments by November 16, 2026. A significant adverse comment was received, and OPM is therefore withdrawing the direct final rule.",
+      "page": 80835,
+      "section": "SUPPLEMENTARY INFORMATION"
+     }
+    ],
+    "could_not_determine": []
+   },
+   "model": "claude-sonnet-5-5",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 2996,
+    "output_tokens": 757
+   },
+   "cost_usd": 0.0068,
+   "verification": [
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    }
+   ]
+  },
+  "https://www.federalregister.gov/documents/2026/12/09/2026-24985/promoting-employee-accountability": {
+   "findings": {
+    "plain_summary": "OPM's final rule, effective January 8, 2027, caps the performance improvement period at a presumptive 30 calendar days, requires agencies to propose removal when performance stays unacceptable, shortens reply periods to 7-10 calendar days (1-5 business days for short suspensions), and bars representatives who are Federal employees from working on official time. It also bans clean-record settlements, retires tables of penalties and mandatory progressive discipline, codifies a 10-day job-abandonment rule, and displaces conflicting collective bargaining terms only when the agreements expire.",
+    "items": [
+     {
+      "headline": "OPM sets a 30-calendar-day ceiling on performance improvement periods unless the agency chooses a longer one",
+      "what_changes": "New 5 CFR 432.104(b) says a reasonable opportunity to demonstrate acceptable performance may last no more than 30 calendar days, with a longer period at the agency's sole and exclusive discretion. Section 432.104(d) requires an extension to the extent needed to comply with the Rehabilitation Act, USERRA, FMLA or other law. OPM rejected requests for 45-, 60- or 90-day minimums and for a 30-to-90-day tiered schedule.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "A reasonable opportunity to demonstrate acceptable performance may last no more than 30 calendar days subject to an agency's sole and exclusive discretion to offer a longer period of time as may be necessary to account for situations in which 30 calendar days may be insufficient to evaluate an employee's performance, and subject to paragraph (d) of this section.",
+      "page": 80821,
+      "section": "5 CFR 432.104(b)"
+     },
+     {
+      "headline": "OPM requires agencies to propose removal when performance stays unacceptable after the opportunity period",
+      "what_changes": "Section 432.105(a) says an agency must propose a removal action if performance during or after the opportunity period remains unacceptable in a critical element. A higher-level official or agency head may mitigate or rescind the proposed removal only when consistent with the agency's mission. OPM rejected requests to keep express authority to extend, retrain or reassign instead.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Once an employee has been afforded a reasonable opportunity to demonstrate acceptable performance pursuant to Sec.  432.104, an agency must propose a removal action if the employee's performance during or following the opportunity to demonstrate acceptable performance is unacceptable in one or more of the critical elements for which the employee was afforded an opportunity to demonstrate acceptable performance.",
+      "page": 80821,
+      "section": "5 CFR 432.105(a)"
+     },
+     {
+      "headline": "OPM bars agencies from agreeing to erase or alter performance or conduct records in settlements, across parts 432 and 752",
+      "what_changes": "New 5 CFR 432.108, 752.104, 752.203(h), 752.407 and 752.607 prohibit agencies from agreeing to erase, remove, alter, or withhold from another agency performance or conduct information as part of resolving a complaint or settling a challenge. Agencies may still correct records they themselves determine are inaccurate or reflect an illegal or erroneous action. The ban also applies to subpart A, covering discipline of supervisors who retaliate against whistleblowers.",
+      "summary_status": "in",
+      "speaker": "OPM",
+      "quote": "An agency must not agree to erase, remove, alter, or withhold from another agency any information about a civilian employee's performance or conduct in that employee's official personnel records, including an employee's Official Personnel Folder and Employee Performance File, as part of, or as a condition to, resolving a formal or informal complaint by the employee or settling an administrative challenge to an action taken under this part.",
+      "page": 80822,
+      "section": "5 CFR 432.108(a)"
+     },
+     {
+      "headline": "OPM limits reply periods to 7-10 calendar days for major actions and 1-5 business days for suspensions of 14 days or less",
+      "what_changes": "Employees facing removal or longer suspensions get not less than 7 nor more than 10 calendar days to answer, with an agency-discretion extension of up to 10 more calendar days. For suspensions of 14 days or less the answer period is one to five business days, extendable by up to five business days. The final rule adds that a period ending on a weekend or holiday runs to the next business day, and that the chapter 43 period runs from receipt of the notice.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "The employee must be given a reasonable time, but not less than one business day nor more than five business days, to answer orally and in writing and to secure and furnish affidavits and other documentary evidence in support of the answer.",
+      "page": 80823,
+      "section": "5 CFR 752.203(c)"
+     },
+     {
+      "headline": "OPM bars Federal-employee representatives from acting on duty or official time in reply proceedings and drops two grounds for disallowing representatives",
+      "what_changes": "A representative who is a Federal employee may not perform representational functions while in a duty status, including on official time under 5 U.S.C. 7131, in proceedings under parts 432 and 752. In response to Comment 0664, OPM added this restriction to subparts D and F, which the proposed text had omitted. OPM also dropped the current grounds letting agencies disallow a representative for priority work needs or unreasonable release costs, keeping only conflict of interest, and declined to bar the employee's own official time.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "If the selected representative is a Federal employee, the representative may not perform such representational functions while in a duty status (including while on official time authorized under 5 U.S.C. 7131), nor may the representative claim agency reimbursement for any expenses incurred while performing such representational function.",
+      "page": 80822,
+      "section": "5 CFR 752.404(e)"
+     },
+     {
+      "headline": "OPM prohibits tables of penalties and says agencies need not use progressive discipline",
+      "what_changes": "Unless required by law, agencies may not establish or use a table of penalties, or agree to one in collective bargaining, to prescribe mandatory or recommended penalties. Agencies are not required to use progressive discipline, and penalties must be tailored to the facts. OPM rejected requests to allow advisory tables or tables setting a penalty floor.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Unless required by law, an agency must not establish a new table of penalties or similar policy or use an existing one, nor agree to do so through collective bargaining, to prescribe mandatory or recommended disciplinary penalties.",
+      "page": 80823,
+      "section": "5 CFR 752.202(d)"
+     },
+     {
+      "headline": "OPM bars agencies from applying extra procedures from agency policy or collective bargaining to adverse actions",
+      "what_changes": "Sections 752.203(a) and 752.403(a) say that, unless required by law, agencies must not apply procedures beyond those the subpart prescribes, including ones established through collective bargaining. OPM says existing agreement terms that conflict with the rule remain in effect until the agreement expires, after which the rule governs, citing 5 U.S.C. 7116(a)(7).",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Unless required by law, agencies must not apply any other procedures established by agency regulation or policy, or through collective bargaining authorized under 5 U.S.C. chapter 71, when taking an action under this subpart.",
+      "page": 80823,
+      "section": "5 CFR 752.203(a)"
+     },
+     {
+      "headline": "OPM removes negotiated-grievance coverage for suspensions of 14 days or less unless the agency head and OPM agree to restore it",
+      "what_changes": "Under 752.203(f), a short suspension may not be challenged through a negotiated grievance procedure unless the agency head (or Chief Human Capital Officer) determines coverage will not impair the effective use of such actions and OPM concurs. Either may revoke that determination at any time. OPM declined a commenter's request to eliminate this restoration mechanism.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "Except as provided in paragraph (f)(2) of this section, a suspension under this subpart may not be challenged through a grievance procedure negotiated under 5 U.S.C. 7121.",
+      "page": 80824,
+      "section": "5 CFR 752.203(f)"
+     },
+     {
+      "headline": "OPM codifies a 10-consecutive-day job abandonment rule that lets agencies separate employees without part 752 procedures",
+      "what_changes": "New 5 CFR 715.203 says an employee who fails to report for 10 consecutive calendar days or more, and does not resign, voluntarily abandons the position and may be separated without regard to part 752. Only days designated AWOL count, and days with authorized leave, a pending leave request or a pending grievance or appeal of the AWOL designation do not. Before separating, the agency must take reasonable steps to determine the absence is not caused by incapacitation. OPM provided no cost estimate because it does not collect data on abandonment separations.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "When an employee fails to report for duty (or to return from leave or from furlough of 30 days or less) for a period of 10 consecutive calendar days or more, and does not submit a resignation, and the agency has made the determination required by paragraph (c) of this section, the employee voluntarily abandons his or her position.",
+      "page": 80822,
+      "section": "5 CFR 715.203(a)"
+     },
+     {
+      "headline": "OPM bars adjudicators from mitigating actions over the adequacy of PIP assistance and prohibits informal pre-PIP periods",
+      "what_changes": "Section 432.104(c) says there is no requirement regarding the nature of assistance during the opportunity period, and that its nature is not determinative of a reduction in grade or removal. It also bars an additional opportunity or similar informal period before or beyond the formal one, except the one-year re-opportunity in 432.105(c). OPM said retrospective third-party review of assistance adequacy is not a basis for mitigation, while OPM and MSPB retain systemic review authority.",
+      "summary_status": "absent",
+      "speaker": "OPM",
+      "quote": "There is no requirement regarding the nature of any assistance offered during the opportunity period. The nature of such assistance is not determinative of a reduction in grade or pay or a removal.",
+      "page": 80821,
+      "section": "5 CFR 432.104(c)"
+     }
+    ],
+    "could_not_determine": []
+   },
+   "model": "claude-sonnet-5-5",
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 137968,
+    "output_tokens": 3462
+   },
+   "cost_usd": 0.1553,
+   "verification": [
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok",
+     "detail": "page corrected: cited 80824, found on 80822"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    },
+    {
+     "status": "ok"
+    }
+   ]
+  }
+ },
+ "crosses": [],
+ "failures": [],
+ "cost_usd": 0.3635,
+ "left_out": [
+  {
+   "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25075/family-and-medical-leave-act-withdrawal",
+   "title": "Family and Medical Leave Act; Withdrawal",
+   "findings": [
+    {
+     "headline": "OPM says it will address the comments it received in a later rulemaking rather than in this withdrawal notice.",
+     "what_changes": "OPM does not describe the adverse comment or respond to it here. It states it will address comments received in a subsequent rulemaking and gives no date for that action.",
+     "summary_status": "absent",
+     "speaker": "OPM",
+     "quote": "OPM will address comments received in a subsequent rulemaking.",
+     "page": 80835,
+     "section": "SUPPLEMENTARY INFORMATION"
+    }
+   ]
+  }
+ ],
+ "claim_flags": [],
+ "synthesis": {
+  "stories": [
+   {
+    "headline": "OPM final rule caps improvement plans at 30 days and mandates proposed removals, effective January",
+    "takeaway": "",
+    "doc_ids": [
+     "D1",
+     "D6",
+     "D8"
+    ],
+    "key_findings": [
+     "D1.F0",
+     "D1.F1",
+     "D1.F4"
+    ]
+   },
+   {
+    "headline": "OPM issues an optional nondisclosure form employees may lose access for refusing",
+    "takeaway": "",
+    "doc_ids": [
+     "D0"
+    ],
+    "key_findings": [
+     "D0.F0",
+     "D0.F3",
+     "D0.F1"
+    ]
+   },
+   {
+    "headline": "OPM withdraws its October FMLA rule after a single significant adverse comment",
+    "takeaway": "",
+    "doc_ids": [
+     "D2"
+    ],
+    "key_findings": [
+     "D2.F0",
+     "D2.F1"
+    ]
+   },
+   {
+    "headline": "OPM explains pay and leave rules for the December 24 federal closure",
+    "takeaway": "",
+    "doc_ids": [
+     "D5"
+    ],
+    "key_findings": [
+     "D5.F0",
+     "D5.F4",
+     "D5.F1"
+    ]
+   },
+   {
+    "headline": "Federal student loan repayment spending fell 67 percent in 2025, OPM reports",
+    "takeaway": "",
+    "doc_ids": [
+     "D4"
+    ],
+    "key_findings": [
+     "D4.F0",
+     "D4.F1",
+     "D4.F3"
+    ]
+   },
+   {
+    "headline": "US Tech Force seeks cybersecurity engineers, with applications due December 28",
+    "takeaway": "",
+    "doc_ids": [
+     "D7"
+    ],
+    "key_findings": [
+     "D7.F0"
+    ]
+   }
+  ],
+  "routine": [
+   "D3"
+  ],
+  "problems": [],
+  "cost_usd": 1.1084,
+  "doc_urls": {
+   "D0": "https://www.federalregister.gov/documents/2026/12/08/2026-24894/acknowledgment-and-certification-of-federal-employee-nondisclosure-obligations",
+   "D1": "https://www.federalregister.gov/documents/2026/12/09/2026-24985/promoting-employee-accountability",
+   "D2": "https://www.federalregister.gov/documents/2026/12/10/2026-25075/family-and-medical-leave-act-withdrawal",
+   "D3": "https://www.federalregister.gov/documents/2026/12/11/2026-25187/submission-for-review-3206-new-health-benefits-cancellationsuspension-confirmation-ri-79-9",
+   "D4": "https://www.opm.gov/about-us/reports-publications/agency-reports/federal-student-loan-repayment-program-calendar-year-2025-report-for-congress.pdf",
+   "D5": "https://www.opm.gov/chcoc/latest-memos/closing-of-federal-government-executive-departments-and-agencies-on-thursday-december-24-2026.pdf",
+   "D6": "https://www.opm.gov/news/news-releases/new-opm-rule-speeds-action-on-poor-performance-and-misconduct/",
+   "D7": "https://www.opm.gov/news/news-releases/us-tech-force-opens-applications-for-cybersecurity-software-engineers-to-protect-critical-federal-systems/",
+   "D8": "https://www.opm.gov/news/secrets-of-opm/there-is-nothing-new-under-the-sun/"
+  }
+ }
+}
